@@ -1367,16 +1367,20 @@
 
         // Compressor + Master Gain so event speakers stay LOUD, punchy, and distortion-free
         const compressor = audioCtx.createDynamicsCompressor();
-        compressor.threshold.setValueAtTime(-12, audioCtx.currentTime);
-        compressor.knee.setValueAtTime(18, audioCtx.currentTime);
-        compressor.ratio.setValueAtTime(8, audioCtx.currentTime);
+        compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
+        compressor.knee.setValueAtTime(15, audioCtx.currentTime);
+        compressor.ratio.setValueAtTime(5, audioCtx.currentTime);
         compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
-        compressor.release.setValueAtTime(0.18, audioCtx.currentTime);
+        compressor.release.setValueAtTime(0.16, audioCtx.currentTime);
+
+        const makeupGain = audioCtx.createGain();
+        makeupGain.gain.setValueAtTime(1.15, audioCtx.currentTime);
 
         masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(1.9, audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(0.95, audioCtx.currentTime);
         masterGain.connect(compressor);
-        compressor.connect(audioCtx.destination);
+        compressor.connect(makeupGain);
+        makeupGain.connect(audioCtx.destination);
 
         // Pre-build short white noise buffer for snare/cymbal/applause shimmer
         const bufSize = Math.floor(audioCtx.sampleRate * 1.2);
@@ -1432,13 +1436,13 @@
     osc.stop(t + duration + 0.02);
   }
 
-  // 榮耀銅管進行曲音效引擎 (參考使用者提供音樂：明亮大調號角＋進行曲鼓點＋熱烈慶典感)
+  // 全新「綜藝幸運轉盤 × 燦爛頒獎典禮」音效引擎 (明亮有彈性、節奏層層推進、揭曉瞬間超嗨高潮)
   let tensionNodes = null;
   let grooveTimer = null;
 
   function stopTensionBed() {
     if (grooveTimer) {
-      clearInterval(grooveTimer);
+      clearTimeout(grooveTimer);
       grooveTimer = null;
     }
     if (!tensionNodes) return;
@@ -1446,217 +1450,233 @@
       const now = audioCtx ? audioCtx.currentTime : 0;
       if (tensionNodes.gain) {
         tensionNodes.gain.gain.cancelScheduledValues(now);
-        tensionNodes.gain.gain.setTargetAtTime(0.0001, now, 0.06);
+        tensionNodes.gain.gain.setTargetAtTime(0.0001, now, 0.05);
       }
       tensionNodes.oscs.forEach(o => {
-        try { o.stop(now + 0.15); } catch (e) {}
+        try { o.stop(now + 0.12); } catch (e) {}
       });
     } catch (e) {}
     tensionNodes = null;
   }
 
-  // 模擬明亮合成銅管 (雙振盪器微失諧 + 濾波器起音包絡，營造號角爆發力)
-  function playBrassNote(freq, startOffset, duration, vol = 0.2, bright = 2800) {
+  // 清脆有彈性的木琴／撥弦音色 (像真實綜藝節目幸運轉盤的質感，完全不刺耳)
+  function playMarimba(freq, startOffset, duration = 0.18, vol = 0.16) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + startOffset;
+
+    const osc = ctx.createOscillator();
+    const overtone = ctx.createOscillator();
+    osc.type = 'sine';
+    overtone.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, t);
+    overtone.frequency.setValueAtTime(freq * 4, t); // 清脆的木琴敲擊泛音
+
+    const ovGain = ctx.createGain();
+    ovGain.gain.setValueAtTime(0.14, t);
+    ovGain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+    osc.connect(gain);
+    overtone.connect(ovGain);
+    ovGain.connect(gain);
+    gain.connect(masterGain);
+
+    osc.start(t);
+    overtone.start(t);
+    osc.stop(t + duration + 0.04);
+    overtone.stop(t + duration + 0.04);
+  }
+
+  // 飽滿定音鼓 (製造典禮緊張推進與揭曉雙重擊震撼感)
+  function playTimpani(freq, startOffset, duration = 0.35, vol = 0.28) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + startOffset;
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq * 1.18, t);
+    osc.frequency.exponentialRampToValueAtTime(freq, t + 0.06);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.009);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + duration + 0.05);
+  }
+
+  // 溫潤輝煌的銅管和弦單音 (低通濾波修飾，保留頒獎典禮的氣勢但絕不刺耳)
+  function playBrightHorn(freq, startOffset, duration = 0.5, vol = 0.14) {
     const ctx = ensureAudio();
     if (!ctx) return;
     const t = ctx.currentTime + startOffset;
 
     const osc1 = ctx.createOscillator();
     const osc2 = ctx.createOscillator();
-    osc1.type = 'sawtooth';
+    osc1.type = 'triangle';
     osc2.type = 'sawtooth';
     osc1.frequency.setValueAtTime(freq, t);
-    osc2.frequency.setValueAtTime(freq * 1.0045, t); // 微失諧增加銅管群奏厚度
-
-    const sub = ctx.createOscillator();
-    sub.type = 'triangle';
-    sub.frequency.setValueAtTime(freq * 0.5, t);
+    osc2.frequency.setValueAtTime(freq * 1.003, t); // 微幅合奏厚度
 
     const lp = ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.Q.setValueAtTime(2.0, t);
-    lp.frequency.setValueAtTime(Math.min(900, bright * 0.45), t);
-    lp.frequency.exponentialRampToValueAtTime(bright, t + Math.min(0.05, duration * 0.25));
-    lp.frequency.exponentialRampToValueAtTime(bright * 0.55, t + duration);
+    lp.frequency.setValueAtTime(600, t);
+    lp.frequency.exponentialRampToValueAtTime(2100, t + 0.05);
+    lp.frequency.exponentialRampToValueAtTime(1100, t + duration);
 
-    const g1 = ctx.createGain(); g1.gain.setValueAtTime(0.45, t);
-    const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.45, t);
-    const gs = ctx.createGain(); gs.gain.setValueAtTime(0.28, t);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.22, t); // 適度混合泛音，有氣勢又滑順
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.001, t);
     gain.gain.linearRampToValueAtTime(vol, t + 0.018);
-    gain.gain.setValueAtTime(vol * 0.85, t + Math.min(0.08, duration * 0.45));
+    gain.gain.setValueAtTime(vol * 0.85, t + Math.max(0.05, duration * 0.5));
     gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
 
-    osc1.connect(g1); osc2.connect(g2); sub.connect(gs);
-    g1.connect(lp); g2.connect(lp); gs.connect(lp);
+    osc1.connect(lp);
+    osc2.connect(g2);
+    g2.connect(lp);
     lp.connect(gain);
     gain.connect(masterGain);
 
-    osc1.start(t); osc2.start(t); sub.start(t);
+    osc1.start(t);
+    osc2.start(t);
     osc1.stop(t + duration + 0.05);
     osc2.stop(t + duration + 0.05);
-    sub.stop(t + duration + 0.05);
   }
 
-  // 清亮鐘琴／金屬高音點綴
-  function playBellTone(freq, startOffset, duration, vol = 0.12) {
+  // 晶亮金鈴 (收尾時製造歡慶閃耀感)
+  function playGoldBell(freq, startOffset, duration = 0.65, vol = 0.11) {
     const ctx = ensureAudio();
     if (!ctx) return;
     const t = ctx.currentTime + startOffset;
     const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, t);
+    const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.001, t);
     gain.gain.linearRampToValueAtTime(vol, t + 0.005);
     gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
     osc.connect(gain);
     gain.connect(masterGain);
     osc.start(t);
-    osc.stop(t + duration + 0.03);
+    osc.stop(t + duration + 0.04);
   }
 
-  // 清脆小鼓進行曲拍點
-  function playSnare(vol = 0.09, delay = 0, sharp = 2200) {
-    playNoiseBurst(0.065, sharp, vol, delay, 1.1);
-    playBassHit(210, 110, 0.05, vol * 0.7, delay);
-  }
-
-  // 進行曲滾動底樂 (大鼓/小鼓進行曲 + 大調銅管低音循環，後段升調拉滿期待感)
+  // 抽獎過程：由慢到快的「彈跳幸運旋律＋定音鼓推進」
   function startTensionBed(durationSec = 8.9) {
     const ctx = ensureAudio();
     if (!ctx) return;
     stopTensionBed();
 
-    // 大調凱旋進行曲低音 (G大調 -> A大調逐步拉升)
-    const bassSeq = [
-      196.00, 196.00, 246.94, 293.66, // G - G - B - D
-      220.00, 220.00, 261.63, 329.63, // A - A - C - E
-      246.94, 293.66, 392.00, 293.66, // B - D - G - D
-      261.63, 293.66, 329.63, 293.66  // C - D - E - D
-    ];
-    let step = 0;
-    const stepMs = 208; // 約 144 BPM 八分音符進行感
     const startMs = Date.now();
     const maxMs = durationSec * 1000;
+    // 明亮歡快且逐段升調的轉盤琶音
+    const motif = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
+    let step = 0;
 
-    grooveTimer = setInterval(() => {
+    function runLoop() {
       const elapsed = Date.now() - startMs;
-      if (elapsed >= maxMs || !state.soundOn) {
-        stopTensionBed();
-        return;
-      }
-      const progress = Math.min(1, elapsed / maxMs);
-      const lift = progress > 0.62 ? 1.12246 : 1.0; // 後段升全音製造衝刺高潮
-      const bFreq = bassSeq[step % bassSeq.length] * lift;
+      if (elapsed >= maxMs - 160 || !state.soundOn) return;
 
-      // 銅管低音跳動
-      playBrassNote(bFreq, 0, 0.14, 0.095 + progress * 0.035, 1100 + progress * 600);
+      const p = Math.min(1, elapsed / maxMs);
+      // 隨著進度慢慢轉調升半音，讓興奮感自然堆疊
+      const transpose = p < 0.45 ? 1.0 : p < 0.72 ? 1.12246 : 1.25992;
+      const baseNote = motif[step % motif.length] * transpose;
 
-      // 進行曲大鼓 / 小鼓交錯
-      if (step % 4 === 0) {
-        playBassHit(140, 58, 0.11, 0.28 + progress * 0.06, 0);
-      } else if (step % 4 === 2) {
-        playSnare(0.085 + progress * 0.04, 0, 2200 + progress * 500);
-      } else if (progress > 0.55) {
-        // 後段加入密集小鼓滾奏推升緊張感
-        playSnare(0.055 + progress * 0.035, 0, 2600);
+      // 輕快木琴跳音
+      playMarimba(baseNote * 2, 0, 0.14, 0.22 + p * 0.12);
+
+      // 每兩拍打一下定音鼓底，越到後面鼓點越密集有勁
+      if (step % 2 === 0 || p > 0.76) {
+        const drumFreq = 98 * transpose; // G2 一路推升
+        playTimpani(drumFreq, 0, 0.20, 0.28 + p * 0.18);
       }
 
-      // 每小節補一點明亮銅管反拍短刺音 (Brass Stab)
-      if (step % 8 === 6 && progress > 0.25) {
-        playBrassNote(bFreq * 2, 0, 0.12, 0.065, 2200);
-      }
       step++;
-    }, stepMs);
+      // 節奏從輕鬆 420ms 漸進加速到衝刺 95ms
+      const nextDelay = Math.max(95, 420 * Math.pow(1 - p, 1.28));
+      grooveTimer = setTimeout(runLoop, nextDelay);
+    }
 
+    runLoop();
     tensionNodes = { oscs: [], gain: null };
   }
 
-  // 滾動時的明亮號角／鐘琴音符
-  const fanfareRollNotes = [523.25, 659.25, 783.99, 659.25, 783.99, 987.77, 1046.50, 783.99];
+  // 畫面人名跳動時的清爽輕響 (避免跟主旋律互相打架)
   function playTick(stepIdx = 0, totalSteps = 86) {
     const ctx = ensureAudio();
     if (!ctx) return;
-    const progress = Math.min(1, stepIdx / Math.max(1, totalSteps));
+    const p = Math.min(1, stepIdx / Math.max(1, totalSteps));
 
-    if (progress < 0.85) {
-      // 前中段：清脆銅管＋鐘琴交替跳動，跟著進度慢慢墊高音色亮度
-      const lift = progress > 0.62 ? 1.12246 : 1.0;
-      const note = fanfareRollNotes[stepIdx % fanfareRollNotes.length] * lift;
-      playBellTone(note, 0, 0.085, 0.12 + progress * 0.03);
-      if (stepIdx % 2 === 0) {
-        playBrassNote(note * 0.5, 0, 0.07, 0.07 + progress * 0.02, 1800 + progress * 800);
-      }
+    if (p < 0.85) {
+      if (stepIdx % 2 !== 0) return;
+      const tickFreq = 784 + p * 440; // G5 -> B5 清脆撥片聲
+      playGoldBell(tickFreq, 0, 0.055, 0.10 + p * 0.06);
     } else {
-      // 最後減速倒數：氣勢磅礴的「登！登！登！」定音鼓＋銅管推高音
-      const rise = (progress - 0.85) / 0.15;
-      const baseF = 392.00 + rise * 293.66; // G4 一路推進到約 F#5
-      playBrassNote(baseF, 0, 0.22, 0.20, 2600);
-      playBrassNote(baseF * 1.5, 0, 0.20, 0.11, 2800);
-      playBassHit(165, 62, 0.14, 0.32, 0);
-      playSnare(0.08, 0, 2400);
+      // 倒數最後幾格：清楚的「登—登—」定格蓄力音
+      const rise = (p - 0.85) / 0.15;
+      playMarimba(523.25 + rise * 261.63, 0, 0.20, 0.28);
     }
   }
 
+  // 試聽音效：濃縮完整體驗「由慢漸快 ➔ 衝刺 ➔ 屏息 ➔ 頒獎高潮」
   function playWheelPreview() {
     const ctx = ensureAudio();
     if (!ctx) return;
-    startTensionBed(2.6);
+    startTensionBed(3.0);
     let i = 0;
     const total = 22;
     const step = () => {
       playTick(i, total);
       i++;
       if (i < total) {
-        const delay = i < 12 ? 78 : i < 18 ? 125 : 215;
+        const delay = i < 10 ? 175 : i < 16 ? 120 : 85;
         setTimeout(step, delay);
       } else {
         stopTensionBed();
-        setTimeout(playFanfare, 160);
+        setTimeout(playFanfare, 200);
       }
     };
     step();
   }
 
-  // 揭曉得獎：榮耀銅管凱旋號角 (參考音樂的三連音起手式 + 英雄式上行大調旋律 + 壓軸大三和弦)
+  // 揭曉得獎高潮：「砰砰！噹啷—叮咚叮咚—！」頒獎典禮等級的歡慶爆發
   function playFanfare() {
     const ctx = ensureAudio();
     if (!ctx) return;
 
-    // 1. 經典號角開場三連音 (搭搭搭—！) + 低音定音鼓衝擊
-    playBassHit(150, 56, 0.24, 0.38, 0);
-    playSnare(0.11, 0, 2500);
-    playBrassNote(523.25, 0.00, 0.11, 0.20, 2900); // C5
-    playBrassNote(523.25, 0.10, 0.11, 0.21, 2950); // C5
-    playBrassNote(523.25, 0.20, 0.11, 0.22, 3000); // C5
+    // 1. 俐落的雙重定音鼓開場 (抓緊全場注意力)
+    playTimpani(130.81, 0.00, 0.24, 0.50); // C3
+    playTimpani(196.00, 0.12, 0.48, 0.56); // G3
 
-    // 2. 英雄式凱旋主旋律 (C5 -> E5 -> G5 -> C6！)
-    const melody = [
-      { f: 659.25, t: 0.32, d: 0.20, v: 0.24, b: 3100 }, // E5
-      { f: 783.99, t: 0.50, d: 0.20, v: 0.25, b: 3200 }, // G5
-      { f: 659.25, t: 0.68, d: 0.14, v: 0.21, b: 2900 }, // E5 (回彈跳躍感)
-      { f: 783.99, t: 0.80, d: 0.22, v: 0.26, b: 3300 }, // G5
-      { f: 1046.50, t: 1.00, d: 1.25, v: 0.30, b: 3600 } // C6 壓軸大號角
-    ];
-    melody.forEach(n => {
-      playBrassNote(n.f, n.t, n.d, n.v, n.b);
-      playBellTone(n.f * 2, n.t, n.d * 0.85, 0.09);
+    // 2. 輝煌朗朗的頒獎銅管三連音號角 (Ta-Ta-TAAA!)
+    playBrightHorn(523.25, 0.22, 0.13, 0.28); // C5
+    playBrightHorn(659.25, 0.33, 0.13, 0.30); // E5
+    playBrightHorn(783.99, 0.44, 0.15, 0.32); // G5
+
+    // 3. 高潮綻放：全場歡呼般的 C 大調英雄和弦 (延展飽滿、不刺耳)
+    const climaxTime = 0.56;
+    const chord = [261.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+    chord.forEach((f, idx) => {
+      playBrightHorn(f, climaxTime, 1.65, idx === 5 ? 0.28 : 0.20);
     });
+    playTimpani(130.81, climaxTime, 0.95, 0.62);
 
-    // 3. 壓軸輝煌大三和弦 + 鈸片閃耀餘韻 (C Major Full Brass)
-    playBassHit(130.81, 65.41, 0.45, 0.36, 1.00);
-    playBrassNote(261.63, 1.00, 1.25, 0.18, 2200); // C4
-    playBrassNote(392.00, 1.00, 1.25, 0.16, 2600); // G4
-    playBrassNote(523.25, 1.00, 1.25, 0.18, 2900); // C5
-    playBrassNote(659.25, 1.00, 1.25, 0.17, 3200); // E5
-    playBrassNote(783.99, 1.00, 1.25, 0.16, 3300); // G5
-
-    // 4. 慶典鈸片刷響與掌聲沙沙尾音
-    playNoiseBurst(0.85, 4200, 0.075, 1.00, 0.65);
-    playNoiseBurst(0.55, 2800, 0.055, 1.12, 1.0);
+    // 4. 歡樂金鈴瀑布 (像彩帶噴發一樣閃閃發亮)
+    const bells = [1046.50, 1318.51, 1567.98, 2093.00, 1567.98, 2093.00];
+    bells.forEach((f, idx) => {
+      playGoldBell(f, climaxTime + 0.06 + idx * 0.075, 0.80, 0.22);
+    });
   }
 
   function testSound() {
@@ -1666,7 +1686,7 @@
       updateSoundBtn();
     }
     playWheelPreview();
-    showToast('已播放「榮耀銅管進行曲」抽獎音效！');
+    showToast('已播放全新「綜藝幸運轉盤 × 頒獎典禮」高潮音效！');
   }
 
   function toggleSound() {
