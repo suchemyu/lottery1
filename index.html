@@ -3,26 +3,28 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>P-ONE團隊 體重管理挑戰賽 — 現金特別獎現場抽獎系統</title>
+<title>P-one總部加碼 — 抽發泡錠系統</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg-deep: #062b22;
-    --bg-panel: #0b3f32;
-    --bg-card: #0e4c3c;
-    --bg-card-soft: rgba(255, 255, 255, 0.06);
-    --border-soft: rgba(253, 230, 138, 0.22);
+    --bg-deep: #0d0b08;
+    --bg-panel: #19150d;
+    --bg-card: #211b10;
+    --bg-card-soft: rgba(255, 255, 255, 0.05);
+    --border-soft: rgba(245, 197, 66, 0.28);
     --gold-1: #fde68a;
     --gold-2: #f59e0b;
-    --gold-3: #d97706;
+    --gold-3: #b45309;
+    --lime-1: #bef264;
+    --lime-2: #84cc16;
     --text-main: #f8fafc;
-    --text-muted: #a7f3d0;
+    --text-muted: #d9f99d;
     --text-dim: #cbd5e1;
     --danger: #ef4444;
     --danger-dark: #b91c1c;
-    --emerald-btn: #10b981;
+    --emerald-btn: #84cc16;
   }
 
   * {
@@ -33,7 +35,7 @@
 
   body {
     font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
-    background: radial-gradient(ellipse 65% 42% at 18% 0%, rgba(250, 204, 21, 0.14) 0%, transparent 60%), radial-gradient(circle at 50% 0%, #0d4a3a 0%, #062b21 48%, #031712 100%);
+    background: radial-gradient(ellipse 60% 40% at 82% 8%, rgba(132, 204, 22, 0.16) 0%, transparent 58%), radial-gradient(ellipse 65% 42% at 18% 0%, rgba(250, 204, 21, 0.18) 0%, transparent 60%), radial-gradient(circle at 50% 0%, #241b0b 0%, #100c05 55%, #070502 100%);
     color: var(--text-main);
     min-height: 100vh;
     overflow-x: hidden;
@@ -222,7 +224,7 @@
   }
 
   .kpi-card {
-    background: linear-gradient(180deg, rgba(16, 78, 60, 0.85), rgba(8, 49, 39, 0.9));
+    background: linear-gradient(180deg, rgba(38, 29, 14, 0.9), rgba(20, 15, 7, 0.94));
     border: 1px solid var(--border-soft);
     border-radius: 16px;
     padding: 14px 18px;
@@ -275,7 +277,7 @@
   }
 
   .stage-box {
-    background: linear-gradient(160deg, rgba(15, 98, 76, 0.95), rgba(6, 46, 36, 0.98));
+    background: linear-gradient(160deg, rgba(36, 28, 12, 0.96), rgba(14, 18, 8, 0.98));
     border: 2px solid rgba(253, 230, 138, 0.55);
     border-radius: 26px;
     padding: 34px 28px;
@@ -319,7 +321,7 @@
   }
 
   .reel-frame {
-    background: rgba(2, 22, 17, 0.82);
+    background: rgba(9, 12, 6, 0.88);
     border: 2.5px solid rgba(253, 230, 138, 0.55);
     border-radius: 22px;
     padding: 36px 22px;
@@ -425,12 +427,12 @@
   }
 
   .btn-emerald {
-    background: #10b981;
-    color: #04241b;
+    background: linear-gradient(135deg, #bef264, #84cc16);
+    color: #1a2e05;
   }
 
   .btn-emerald:hover:not(:disabled) {
-    background: #34d399;
+    background: #a3e635;
   }
 
   .btn-outline {
@@ -494,7 +496,7 @@
 
   /* Winners Board */
   .panel-card {
-    background: linear-gradient(180deg, rgba(11, 63, 50, 0.92), rgba(7, 42, 33, 0.95));
+    background: linear-gradient(180deg, rgba(30, 23, 10, 0.94), rgba(15, 12, 6, 0.96));
     border: 1px solid var(--border-soft);
     border-radius: 20px;
     padding: 20px;
@@ -659,7 +661,7 @@
     width: 100%;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(3, 28, 22, 0.75);
+    background: rgba(16, 13, 8, 0.82);
     color: #ffffff;
     padding: 10px 12px;
     font-size: 0.94rem;
@@ -722,7 +724,7 @@
   th {
     position: sticky;
     top: 0;
-    background: #0a4234;
+    background: #2b210e;
     color: var(--gold-1);
     text-align: left;
     padding: 11px 12px;
@@ -893,7 +895,7 @@
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: #064e3b;
+    background: #1a2e05;
     color: #fde68a;
     border: 1px solid #fde68a;
     padding: 10px 20px;
@@ -1168,6 +1170,70 @@
     }
   }
 
+
+  .brand-pill-lime {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #bef264, #65a30d);
+    color: #0d1604;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 12px rgba(132, 204, 22, 0.35);
+    white-space: nowrap;
+  }
+
+  .reminder-bar {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, rgba(69, 10, 10, 0.92), rgba(45, 16, 8, 0.92));
+    border: 1.5px solid rgba(253, 224, 71, 0.65);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .reminder-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fde047;
+    white-space: nowrap;
+    padding-right: 14px;
+    border-right: 2px solid rgba(253, 224, 71, 0.5);
+    letter-spacing: 0.08em;
+  }
+
+  .reminder-text {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #fef9c3;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1366px), (max-height: 920px) {
+    .brand-pill-lime {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+    }
+    .reminder-bar {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      gap: 10px;
+    }
+    .reminder-title {
+      font-size: 0.92rem;
+      padding-right: 10px;
+    }
+    .reminder-text {
+      font-size: 0.86rem;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1177,40 +1243,21 @@
   <header>
     <div class="brand">
       <div class="brand-title-row">
-        <span class="gold-serif brand-pone">P-ONE</span><span class="gold-serif brand-team">團隊</span>
-        <svg class="brand-trophy" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="trophyGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fffef0"/>
-              <stop offset="30%" stop-color="#fde047"/>
-              <stop offset="65%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#b45309"/>
-            </linearGradient>
-          </defs>
-          <path d="M18 14H10C10 24 14 31 21 33C19.5 29 18.5 22 18 14Z" stroke="url(#trophyGold)" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
-          <path d="M46 14H54C54 24 50 31 43 33C44.5 29 45.5 22 46 14Z" stroke="url(#trophyGold)" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
-          <path d="M18 10H46V26C46 35 39.5 41 32 41C24.5 41 18 35 18 26V10Z" fill="url(#trophyGold)" stroke="#fef9c3" stroke-width="1.5"/>
-          <rect x="28" y="40" width="8" height="9" fill="url(#trophyGold)"/>
-          <path d="M21 49H43L46 56H18L21 49Z" fill="url(#trophyGold)" stroke="#fef9c3" stroke-width="1.2" stroke-linejoin="round"/>
-          <path d="M24 15H29L27 29C25 27 24 22 24 15Z" fill="rgba(255,255,255,0.45)"/>
-          <circle cx="15" cy="9" r="2.2" fill="#fffef0"/>
-          <circle cx="50" cy="8" r="1.6" fill="#fef08a"/>
-        </svg>
-        <h1 class="gold-serif brand-challenge">體重管理挑戰賽</h1>
-      </div>
+        <span class="gold-serif brand-pone">P-one總部加碼</span>        <span class="brand-pill-lime">⚡ LIFTOFF 發泡錠</span>
+              </div>
       <div class="brand-divider" aria-hidden="true">
         <span class="brand-divider-line"></span>
         <span class="brand-divider-ornament">✦ ❧ ✦</span>
         <span class="brand-divider-line right"></span>
       </div>
-      <div class="brand-sub-main">現金特別獎現場抽獎系統・一次一獎依序揭曉・中獎即排除不重複</div>
-      <div class="brand-sub-slogan">打造事業邏輯・絕佳創業機會</div>
+      <div class="brand-sub-main">每場 5 盒發泡錠</div>
+      <div class="brand-sub-slogan">每月兩場，共 10 盒・中獎即排除不重複</div>
     </div>
     <nav class="nav-bar">
       <button type="button" class="nav-btn sound-btn" id="btn-sound" onclick="toggleSound()">🔊 音效開</button>
       <button type="button" class="nav-btn" onclick="testSound()">🎵 試聽音效</button>
       <button type="button" class="nav-btn active" id="nav-stage" onclick="switchTab('stage')">🎯 抽獎主舞台</button>
-      <button type="button" class="nav-btn" id="nav-list" onclick="switchTab('list')">👥 參賽者名單管理</button>
+      <button type="button" class="nav-btn" id="nav-list" onclick="switchTab('list')">👥 參加者名單管理</button>
       <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">⚙️ 獎項與區域設定</button>
     </nav>
   </header>
@@ -1225,8 +1272,8 @@
       <div class="kpi-value"><span id="kpi-drawn">0</span> <small>/ <span id="kpi-prize-total">5</span> 個獎項</small></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">特別獎總獎金池</div>
-      <div class="kpi-value gold" id="kpi-pool">$23,000</div>
+      <div class="kpi-label">本場總獎品數</div>
+      <div class="kpi-value gold" id="kpi-pool">5 盒發泡錠</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">已失去其他資格人數</div>
@@ -1239,8 +1286,8 @@
     <div class="stage-grid">
       <div class="stage-box">
         <div class="stage-badge" id="stage-badge">✨ 目前準備抽出</div>
-        <div class="prize-title" id="stage-prize-name">第五特別獎</div>
-        <div class="prize-amount" id="stage-prize-amount">獎金 $1,000</div>
+        <div class="prize-title" id="stage-prize-name">第 1 盒發泡錠</div>
+        <div class="prize-amount" id="stage-prize-amount">Liftoff 發泡錠 1 盒（10錠）</div>
 
         <div class="reel-frame" id="reel-frame">
           <div class="reel-hint" id="reel-hint">點擊下方按鈕開始滾動抽獎</div>
@@ -1274,7 +1321,7 @@
       </aside>
     </div>
 
-    <div class="panel-card" style="margin-top: 20px;">
+    <div class="panel-card" style="margin-top: 14px;">
       <div class="panel-header" style="margin-bottom: 8px;">
         <div class="panel-title">📊 各區剩餘可抽人數統計</div>
         <span class="badge-soft" id="region-count-badge">涵蓋 8 大區域</span>
@@ -1288,11 +1335,11 @@
     <div class="mgmt-grid">
       <div class="panel-card">
         <div class="panel-header">
-          <div class="panel-title">➕ 新增單筆參賽者</div>
+          <div class="panel-title">➕ 新增單筆參加者</div>
         </div>
         <div class="form-row">
           <div>
-            <label for="add-name">參賽者姓名 *</label>
+            <label for="add-name">參加者姓名 *</label>
             <input type="text" id="add-name" placeholder="例如：王大明" />
           </div>
           <div>
@@ -1335,7 +1382,7 @@
 
     <div class="panel-card">
       <div class="table-toolbar">
-        <div class="panel-title">👥 目前參賽者清單（<span id="list-count-badge">0</span> 人）</div>
+        <div class="panel-title">👥 目前參加者清單（<span id="list-count-badge">0</span> 人）</div>
         <div class="search-box">
           <input type="text" id="search-input" placeholder="搜尋姓名、區域或指導教練..." oninput="renderParticipantTable()" />
         </div>
@@ -1345,7 +1392,7 @@
           <thead>
             <tr>
               <th style="width: 64px;">序號</th>
-              <th>參賽者姓名</th>
+              <th>參加者姓名</th>
               <th>所屬區域</th>
               <th>指導教練</th>
               <th>抽獎狀態</th>
@@ -1362,8 +1409,8 @@
   <section id="tab-settings" class="tab-panel">
     <div class="panel-card">
       <div class="panel-header">
-        <div class="panel-title">⚙️ 特別獎名稱與獎金金額設定</div>
-        <span class="badge-soft">新增獎項將排在第五特別獎後面（最先抽出）</span>
+        <div class="panel-title">⚙️ 發泡錠獎項與數量設定</div>
+        <span class="badge-soft">預設每場 5 盒，可自由新增或調整</span>
       </div>
       <div class="prize-add-bar">
         <select id="new-prize-icon" aria-label="獎項圖示">
@@ -1376,14 +1423,14 @@
           <option value="🎉">🎉</option>
           <option value="💎">💎</option>
         </select>
-        <input type="text" id="new-prize-label" placeholder="新獎項名稱，例如：加碼特別獎" onkeydown="if(event.key==='Enter') addPrize()" />
-        <input type="number" id="new-prize-amount" placeholder="獎金金額" min="0" step="100" value="1000" onkeydown="if(event.key==='Enter') addPrize()" />
+        <input type="text" id="new-prize-label" placeholder="新獎項名稱，例如：加碼發泡錠" onkeydown="if(event.key==='Enter') addPrize()" />
+        <input type="number" id="new-prize-amount" placeholder="盒數" min="1" step="1" value="1" onkeydown="if(event.key==='Enter') addPrize()" />
         <button type="button" class="btn btn-emerald btn-sm" onclick="addPrize()">➕ 新增獎項</button>
       </div>
       <div class="settings-grid" id="settings-grid"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-gold btn-sm" onclick="savePrizeSettings()">💾 儲存設定</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="restoreDefaultPrizes()">↩️ 恢復預設 5 獎</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="restoreDefaultPrizes()">↩️ 恢復預設 5 盒</button>
       </div>
     </div>
 
@@ -1405,16 +1452,18 @@
 <div id="toast"></div>
 
 <script>
-  const STORAGE_KEY = 'weight_challenge_lottery_standalone_v1';
+  const STORAGE_KEY = 'pone_liftoff_lottery_v1';
   const DEFAULT_REGIONS = ['台北區', '桃園區', '樹林區', '台中海線', '彰化區', '彰化二區', '台南區', '高雄區'];
 
   const DEFAULT_PRIZES = [
-    { id: 'p5', label: '第五特別獎', icon: '🏅', amount: 1000 },
-    { id: 'p4', label: '第四特別獎', icon: '🏅', amount: 2000 },
-    { id: 'p3', label: '第三特別獎', icon: '🥉', amount: 4000 },
-    { id: 'p2', label: '第二特別獎', icon: '🥈', amount: 6000 },
-    { id: 'p1', label: '第一特別獎', icon: '🥇', amount: 10000 }
+    { id: 'b1', label: '第 1 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b2', label: '第 2 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b3', label: '第 3 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b4', label: '第 4 盒發泡錠', icon: '🎁', amount: 1 },
+    { id: 'b5', label: '第 5 盒發泡錠', icon: '🎁', amount: 1 }
   ];
+
+  const DEFAULT_REMINDER = '中獎者須於 1 月 17 日一日訓現場親自領獎，本人未到場視同放棄，恕不接受代領。';
 
   const SAMPLE_PARTICIPANTS = [
     { name: '王大明', region: '台北區', coach: '林教練' },
@@ -1490,6 +1539,7 @@
       migratedChanghua2: true,
       migratedTaichungLine: true,
       winners: {}, // prizeId -> participantId
+      reminder: DEFAULT_REMINDER,
       currentPrizeIdx: 0,
       soundOn: true
     };
@@ -1542,6 +1592,7 @@
       migratedChanghua2: true,
       migratedTaichungLine: true,
       winners: s.winners && typeof s.winners === 'object' ? s.winners : {},
+      reminder: typeof s.reminder === 'string' && s.reminder.trim() ? s.reminder.trim() : DEFAULT_REMINDER,
       currentPrizeIdx: (typeof s.currentPrizeIdx === 'number' && s.currentPrizeIdx >= 0 && s.currentPrizeIdx < prizes.length) ? s.currentPrizeIdx : 0,
       soundOn: s.soundOn !== false
     };
@@ -1560,7 +1611,7 @@
   }
 
   function formatMoney(num) {
-    return '$' + Number(num || 0).toLocaleString('en-US');
+    return Number(num || 0) + ' 盒';
   }
 
   function showToast(msg) {
@@ -2016,7 +2067,7 @@
     const prize = state.prizes[state.currentPrizeIdx];
     const pool = getRemainingPool();
     if (pool.length === 0) {
-      showToast('目前沒有可抽的參賽者，請先至「參賽者名單管理」加入名單！');
+      showToast('目前沒有可抽的參加者，請先至「參加者名單管理」加入名單！');
       return;
     }
     if (state.winners[prize.id]) {
@@ -2118,7 +2169,7 @@
 
   function resetDrawProgress() {
     if (isRolling) return;
-    if (!confirm('確定要重設抽獎進度嗎？（參賽者名單會完整保留，只清除目前所有獎項的中獎紀錄）')) return;
+    if (!confirm('確定要重設抽獎進度嗎？（參加者名單會完整保留，只清除目前所有獎項的中獎紀錄）')) return;
     state.winners = {};
     state.currentPrizeIdx = 0;
     saveState();
@@ -2136,6 +2187,7 @@
     renderRegionStats();
     renderParticipantTable();
     renderRegionManager();
+
   }
 
   function renderKPIs() {
@@ -2149,7 +2201,7 @@
     document.getElementById('kpi-drawn').textContent = drawn;
     const prizeTotalEl = document.getElementById('kpi-prize-total');
     if (prizeTotalEl) prizeTotalEl.textContent = state.prizes.length;
-    document.getElementById('kpi-pool').textContent = formatMoney(poolAmt);
+    document.getElementById('kpi-pool').textContent = formatMoney(poolAmt) + '發泡錠';
     document.getElementById('kpi-excluded').textContent = drawn;
   }
 
@@ -2159,7 +2211,7 @@
     const winner = winnerId ? findParticipant(winnerId) : null;
 
     document.getElementById('stage-prize-name').textContent = `${prize.icon} ${prize.label}`;
-    document.getElementById('stage-prize-amount').textContent = `獎金 ${formatMoney(prize.amount)}`;
+    document.getElementById('stage-prize-amount').textContent = `獎品：Liftoff 發泡錠 ${formatMoney(prize.amount)}`;
 
     const badge = document.getElementById('stage-badge');
     const reelFrame = document.getElementById('reel-frame');
@@ -2190,7 +2242,7 @@
       reelFrame.classList.remove('winner-glow');
       reelHint.textContent = getRemainingPool().length > 0
         ? '點擊下方按鈕開始滾動抽獎'
-        : '請先至「參賽者名單管理」新增或匯入名單';
+        : '請先至「參加者名單管理」新增或匯入名單';
       reelName.textContent = '準備就緒';
       reelMeta.innerHTML = '';
       btnDraw.style.display = 'inline-flex';
@@ -2213,7 +2265,7 @@
   function renderWinnerBoard() {
     const listEl = document.getElementById('winner-list');
     // Display top prize first or draw order? Show draw order from 第五 to 第一 or reverse (第一 on top)
-    const displayOrder = [...state.prizes].reverse();
+    const displayOrder = [...state.prizes];
     listEl.innerHTML = displayOrder.map(p => {
       const wid = state.winners[p.id];
       const w = wid ? findParticipant(wid) : null;
@@ -2221,7 +2273,7 @@
         <div class="winner-item ${w ? 'filled' : ''}">
           <div class="w-left">
             <div class="w-prize">${p.icon} ${escapeHtml(p.label)}</div>
-            <div class="w-amount">獎金 ${formatMoney(p.amount)}</div>
+            <div class="w-amount">Liftoff 發泡錠 ${formatMoney(p.amount)}</div>
           </div>
           <div class="w-right">
             ${w
@@ -2292,7 +2344,7 @@
     }
     const usedCount = state.participants.filter(p => p.region === name).length;
     const msg = usedCount > 0
-      ? `「${name}」目前有 ${usedCount} 位參賽者。確定要從下拉選單與統計區移除這個區域嗎？（參賽者資料不會被刪除）`
+      ? `「${name}」目前有 ${usedCount} 位參加者。確定要從下拉選單與統計區移除這個區域嗎？（參加者資料不會被刪除）`
       : `確定要刪除「${name}」嗎？`;
     if (!confirm(msg)) return;
     state.regions = state.regions.filter(r => r !== name);
@@ -2338,7 +2390,7 @@
     const region = regEl.value.trim();
     const coach = coachEl.value.trim();
     if (!name) {
-      showToast('請輸入參賽者姓名！');
+      showToast('請輸入參加者姓名！');
       nameEl.focus();
       return;
     }
@@ -2368,7 +2420,7 @@
       const parts = line.split(/\t|,|，/).map(s => s.trim());
       if (!parts[0]) continue;
       // Skip obvious header line
-      if (parts[0] === '姓名' || parts[0] === '參賽者姓名') continue;
+      if (parts[0] === '姓名' || parts[0] === '參加者姓名') continue;
       parsed.push({
         id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '_' + parsed.length,
         name: parts[0],
@@ -2391,10 +2443,10 @@
       state.participants = parsed;
       state.winners = {};
       state.currentPrizeIdx = 0;
-      showToast(`已覆蓋匯入 ${parsed.length} 位參賽者！`);
+      showToast(`已覆蓋匯入 ${parsed.length} 位參加者！`);
     } else {
       state.participants = state.participants.concat(parsed);
-      showToast(`已追加匯入 ${parsed.length} 位參賽者！`);
+      showToast(`已追加匯入 ${parsed.length} 位參加者！`);
     }
     document.getElementById('bulk-input').value = '';
     saveState();
@@ -2418,7 +2470,7 @@
   }
 
   function clearAllParticipants() {
-    if (!confirm('確定要清空全部參賽者名單嗎？')) return;
+    if (!confirm('確定要清空全部參加者名單嗎？')) return;
     state.participants = [];
     state.winners = {};
     state.currentPrizeIdx = 0;
@@ -2457,7 +2509,7 @@
     });
 
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">目前沒有符合條件的參賽者資料</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">目前沒有符合條件的參加者資料</td></tr>`;
       return;
     }
 
@@ -2489,6 +2541,7 @@
 
   // Settings
   function renderSettings() {
+
     const grid = document.getElementById('settings-grid');
     grid.innerHTML = state.prizes.map((p, idx) => `
       <div class="setting-item">
@@ -2497,7 +2550,7 @@
           <button type="button" class="prize-del-btn" onclick="removePrize(${idx})">🗑️ 刪除</button>
         </div>
         <input type="text" id="set-label-${idx}" value="${escapeHtml(p.label)}" style="margin-bottom:10px;" />
-        <label>獎金金額 (NT$)</label>
+        <label>數量 (盒)</label>
         <input type="number" id="set-amt-${idx}" value="${p.amount}" min="0" step="100" />
       </div>
     `).join('');
@@ -2566,13 +2619,14 @@
       if (lbl) p.label = lbl;
       if (!isNaN(amt) && amt >= 0) p.amount = amt;
     });
+
     saveState();
     renderAll();
     showToast('獎項設定已儲存！');
   }
 
   function restoreDefaultPrizes() {
-    if (!confirm('要恢復預設的 5 個特別獎（第五特別獎～第一特別獎）嗎？')) return;
+    if (!confirm('要恢復預設的 5 盒發泡錠獎項嗎？')) return;
     state.prizes = DEFAULT_PRIZES.map(p => ({ ...p }));
     const validIds = new Set(state.prizes.map(p => p.id));
     Object.keys(state.winners).forEach(pid => {
@@ -2584,13 +2638,13 @@
     saveState();
     renderSettings();
     renderAll();
-    showToast('已恢復預設 5 個特別獎！');
+    showToast('已恢復預設 5 盒發泡錠！');
   }
 
   // Export
   function exportWinnersCSV() {
-    const header = ['獎項', '獎金金額', '得獎者姓名', '所屬區域', '指導教練'];
-    const rows = [...state.prizes].reverse().map(p => {
+    const header = ['獎項', '數量(盒)', '得獎者姓名', '所屬區域', '指導教練'];
+    const rows = [...state.prizes].map(p => {
       const w = state.winners[p.id] ? findParticipant(state.winners[p.id]) : null;
       return [
         p.label,
@@ -2605,7 +2659,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = '體重管理挑戰賽_特別獎得獎名單.csv';
+    a.download = 'PONE_發泡錠得獎名單.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -2614,8 +2668,8 @@
   }
 
   function copyWinnersText() {
-    const lines = ['🏆 體重管理挑戰賽 — 現金特別獎得獎名單'];
-    [...state.prizes].reverse().forEach(p => {
+    const lines = ['⚡ P-one總部加碼 — 抽發泡錠得獎名單'];
+    [...state.prizes].forEach(p => {
       const w = state.winners[p.id] ? findParticipant(state.winners[p.id]) : null;
       if (w) {
         lines.push(`${p.icon} ${p.label}（${formatMoney(p.amount)}）：${w.name}｜${w.region}${w.coach ? '｜教練：' + w.coach : ''}`);
