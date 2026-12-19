@@ -1813,6 +1813,79 @@
   html[data-theme="christmas"] .theme-card{background:rgba(74,5,10,.5);border-color:rgba(255,224,138,.45);color:#fff7e8}
   html[data-theme="christmas"] .theme-card.selected{border-color:#f5c542}
 
+  /* ---------- participant list: name / region / coach ~1.4×, bold ----------
+     17px → 24px on desktop, full-strength text colour in every theme
+     (classic / christmas / star / purple all keep light text on their dark
+     list background). Row padding grows with the type so the status pill
+     and the 排除／編輯／刪除 buttons keep their own room and never squeeze. */
+  .ptable-wrap{max-height:700px}
+  .ptable th{font-size:20px;font-weight:900;line-height:1.35;padding:15px 16px;white-space:nowrap}
+  .ptable td{padding:16px;line-height:1.35}
+  .ptable .pname-cell,
+  .ptable .pregion-cell,
+  .ptable .pcoach-cell{
+    font-size:24px;font-weight:900;line-height:1.32;letter-spacing:.02em;
+    color:var(--text);overflow-wrap:anywhere;
+  }
+  .ptable .pcoach-cell.muted-cell{color:var(--muted)}
+  /* status pill + row buttons enlarged and bold too, generous touch targets */
+  .ptable .status-pill{font-size:18px;padding:8px 18px;white-space:nowrap;line-height:1.3}
+  .ptable .op-cell{flex-wrap:wrap;align-items:center;gap:10px}
+  .ptable .icon-btn{
+    font-size:18px;font-weight:900;padding:11px 18px;min-height:48px;
+    white-space:nowrap;flex:0 0 auto;border-radius:12px;
+  }
+  .ptable td input[type=text],.ptable td select{
+    font-size:21px;font-weight:800;padding:10px 12px;min-width:0;
+  }
+
+  /* iPad / narrow desktop: still ~1.3×, table fits the panel, no sideways scroll */
+  @media (max-width:1020px){
+    table.ptable{min-width:0}
+    .ptable th{font-size:18px;padding:13px 12px}
+    .ptable td{padding:14px 12px}
+    .ptable .pname-cell,
+    .ptable .pregion-cell,
+    .ptable .pcoach-cell{font-size:22px}
+    .ptable .status-pill{font-size:16.5px;padding:7px 14px}
+    .ptable .icon-btn{font-size:16.5px;padding:10px 14px;min-height:46px}
+    .ptable td input[type=text],.ptable td select{font-size:19px;padding:9px 10px}
+  }
+
+  /* phone: 14px → 19px bold, fixed column shares so nothing overflows;
+     operation buttons stack in their own column at full tap height */
+  @media (max-width:700px){
+    .ptable-wrap{max-height:640px}
+    table.ptable{table-layout:fixed}
+    .ptable th:nth-child(2),.ptable td:nth-child(2){width:24%}
+    .ptable th:nth-child(3),.ptable td:nth-child(3){width:21%}
+    .ptable th:nth-child(4),.ptable td:nth-child(4){width:20%}
+    .ptable th:nth-child(5),.ptable td:nth-child(5){width:19%}
+    .ptable th:nth-child(6),.ptable td:nth-child(6){width:16%}
+    .ptable th{font-size:15px;padding:11px 4px;white-space:normal;line-height:1.3}
+    .ptable td{padding:12px 4px}
+    .ptable .pname-cell,
+    .ptable .pregion-cell,
+    .ptable .pcoach-cell{font-size:19px;letter-spacing:0}
+    .ptable .status-pill{font-size:14px;padding:5px 6px}
+    .ptable .op-cell{flex-direction:column;align-items:stretch;gap:7px}
+    .ptable .icon-btn{font-size:16px;padding:9px 2px;min-height:44px;width:100%}
+    .ptable td input[type=text],.ptable td select{font-size:16.5px;padding:8px 6px}
+  }
+  @media (max-width:380px){
+    .ptable th:nth-child(2),.ptable td:nth-child(2){width:23%}
+    .ptable th:nth-child(3),.ptable td:nth-child(3){width:20%}
+    .ptable th:nth-child(4),.ptable td:nth-child(4){width:18%}
+    .ptable th:nth-child(5),.ptable td:nth-child(5){width:22%}
+    .ptable th:nth-child(6),.ptable td:nth-child(6){width:17%}
+    .ptable .pname-cell,
+    .ptable .pregion-cell,
+    .ptable .pcoach-cell{font-size:18px}
+    .ptable th{font-size:14px}
+    .ptable .status-pill{font-size:13.5px;padding:4px 5px}
+    .ptable .icon-btn{font-size:15px;min-height:42px}
+  }
+
 </style>
 </head>
 <body class="stage-active">
@@ -3339,8 +3412,8 @@ function renderPeople(){
       : '<button type="button" class="icon-btn'+(p.excluded?" restore-solid":"")+'" data-toggle-exclude="'+esc(p.id)+'"'+(p.excluded?' title="恢復抽獎資格"':"")+'>'+(p.excluded?"恢復":"排除")+'</button>';
     return '<tr><td class="muted-cell">'+idx+'</td>'+
       '<td class="pname-cell">'+esc(p.name)+'</td>'+
-      '<td>'+esc(p.region)+'</td>'+
-      '<td class="'+(p.coach?"":"muted-cell")+'">'+esc(p.coach||"—")+'</td>'+
+      '<td class="pregion-cell">'+esc(p.region)+'</td>'+
+      '<td class="pcoach-cell'+(p.coach?"":" muted-cell")+'">'+esc(p.coach||"—")+'</td>'+
       '<td>'+status+'</td>'+
       '<td><div class="op-cell">'+toggleBtn+
       '<button type="button" class="icon-btn" data-edit="'+esc(p.id)+'">編輯</button>'+
