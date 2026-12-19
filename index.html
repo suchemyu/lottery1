@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>P-ONE 總部加碼 Liftoff 發泡錠抽獎</title>
+<title>P-ONE 團隊 體重管理挑戰賽 現金特別獎抽獎</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#171106; --bg2:#2b1f0d; --panel:rgba(43,32,14,.78); --panel2:rgba(24,17,7,.88);
+    --bg:#05231a; --bg2:#0a3d2b; --panel:rgba(10,61,43,.72); --panel2:rgba(6,42,30,.85);
     --line:rgba(245,197,66,.28); --line-soft:rgba(255,255,255,.12);
     --gold:#f5c542; --gold2:#ffe08a; --gold-deep:#c8912a;
-    --text:#fff8e7; --muted:#d8c49a; --green-btn:#12b981; --red:#e63946;
+    --text:#f4fbf6; --muted:#a9cbb8; --green-btn:#12b981; --red:#e63946;
     --item-h:118px;
   }
   *{box-sizing:border-box}
@@ -24,8 +24,8 @@
     color:var(--text); min-height:100vh;
     background:
       radial-gradient(1100px 520px at 50% -120px, rgba(245,197,66,.16), transparent 60%),
-      radial-gradient(900px 700px at 85% 110%, rgba(245,158,11,.13), transparent 60%),
-      linear-gradient(160deg,#241806 0%, var(--bg) 45%, #0d0803 100%);
+      radial-gradient(900px 700px at 85% 110%, rgba(18,185,129,.14), transparent 60%),
+      linear-gradient(160deg,#07301f 0%, var(--bg) 45%, #03170f 100%);
     background-attachment:fixed;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
@@ -38,7 +38,7 @@
   header{text-align:left;margin-bottom:18px}
   h1{
     font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.04em;
-    font-size:clamp(30px,4.4vw,54px);margin:0;line-height:1.15;
+    font-size:clamp(30px,4.4vw,54px);margin:0;line-height:1.15;padding-right:.14em;
     background:linear-gradient(180deg,#fff3c4 0%,var(--gold) 45%,var(--gold-deep) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 2px 10px rgba(245,197,66,.25));
@@ -86,7 +86,7 @@
   /* ---------- layout ---------- */
   .main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:18px;align-items:start}
   .card{
-    background:linear-gradient(180deg,rgba(56,42,17,.88),rgba(24,17,7,.92));
+    background:linear-gradient(180deg,rgba(13,74,52,.85),rgba(6,42,30,.9));
     border:1px solid var(--line);border-radius:22px;padding:26px;
     box-shadow:0 18px 44px rgba(0,0,0,.35);
   }
@@ -112,7 +112,7 @@
 
   .drum-box{
     position:relative;border-radius:20px;border:1px solid var(--line);
-    background:radial-gradient(600px 260px at 50% 50%,rgba(245,197,66,.13),transparent 70%),#120b04;
+    background:radial-gradient(600px 260px at 50% 50%,rgba(18,185,129,.12),transparent 70%),#04180f;
     padding:20px 16px 8px;overflow:hidden;
     box-shadow:inset 0 0 60px rgba(0,0,0,.55);
   }
@@ -125,7 +125,7 @@
   .drum-strip{will-change:transform}
   .drum-item{
     height:var(--item-h);display:flex;flex-direction:column;align-items:center;justify-content:center;
-    font-size:clamp(40px,5.4vw,68px);font-weight:900;letter-spacing:.06em;color:#f7ecd2;
+    font-size:clamp(40px,5.4vw,68px);font-weight:900;letter-spacing:.06em;color:#e8f5ec;
     white-space:nowrap;padding:0 12px;
   }
   .drum-item .region{font-size:17px;font-weight:700;color:var(--gold2);letter-spacing:.3em;margin-top:2px}
@@ -198,6 +198,7 @@
   /* ---------- region stats ---------- */
   .regions-card{margin-top:18px}
   .regions-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .regions-head .badge{white-space:normal;text-align:center;line-height:1.45}
   .regions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px}
   .region-cell{
     border:1px solid var(--line-soft);border-radius:16px;padding:16px 10px;text-align:center;
@@ -213,7 +214,7 @@
   /* ---------- management / settings ---------- */
   .view{display:none}
   .view.show{display:block}
-  .panel-card{background:linear-gradient(180deg,rgba(56,42,17,.88),rgba(24,17,7,.94));
+  .panel-card{background:linear-gradient(180deg,rgba(13,74,52,.85),rgba(6,42,30,.92));
     border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
   .panel-card h2{margin:0 0 6px;font-size:26px;font-weight:900}
   .panel-card .desc{color:var(--muted);margin:0 0 20px;line-height:1.7}
@@ -269,12 +270,12 @@
 
   /* ---------- modal / toast / confetti ---------- */
   .modal-mask{
-    position:fixed;inset:0;background:rgba(10,6,2,.74);display:none;
+    position:fixed;inset:0;background:rgba(2,12,8,.72);display:none;
     align-items:center;justify-content:center;z-index:60;padding:20px;backdrop-filter:blur(3px);
   }
   .modal-mask.show{display:flex}
   .modal{
-    background:linear-gradient(180deg,#3a2a10,#1c1206);border:1px solid var(--line);
+    background:linear-gradient(180deg,#0d4a34,#062a1e);border:1px solid var(--line);
     border-radius:20px;padding:28px;max-width:440px;width:100%;text-align:center;
     box-shadow:0 24px 60px rgba(0,0,0,.5);
   }
@@ -283,14 +284,14 @@
   .modal .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .toast{
     position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,80px);background:#3a2a10;border:1px solid var(--line);color:var(--text);
+    transform:translate(-50%,80px);background:#0d4a34;border:1px solid var(--line);color:var(--text);
     padding:13px 24px;border-radius:999px;font-weight:800;z-index:70;opacity:0;
     transition:transform .3s,opacity .3s;box-shadow:0 14px 36px rgba(0,0,0,.45);
     max-width:92vw;text-align:center;
   }
   .toast.show{transform:translate(-50%,0);opacity:1}
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
-  footer{color:#a68f63;font-size:13px;text-align:center;margin-top:30px;line-height:1.8}
+  footer{color:#6f8f7e;font-size:13px;text-align:center;margin-top:30px;line-height:1.8}
 
 
   /* ---------- screenshot layout refinements ---------- */
@@ -303,13 +304,13 @@
   .action-menu{display:none;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
   .action-menu.show{display:flex}
   .action-menu .btn{min-width:168px;padding:14px 22px;border-radius:14px;font-size:17px}
-  .btn.dark{background:linear-gradient(180deg,#4a3a1c,#2c200d);border-color:rgba(255,255,255,.22);color:#fff}
+  .btn.dark{background:linear-gradient(180deg,#274b3e,#17362b);border-color:rgba(255,255,255,.22);color:#fff}
   .btn.green{background:linear-gradient(180deg,#1ed3a6,#0da678);border-color:#1ed3a6;color:#03251b}
   .btn.red-solid{background:linear-gradient(180deg,#f04b5a,#d92b3a);border-color:#f04b5a;color:#fff}
   .prize-tab.current.done{opacity:1;border-color:var(--gold);background:rgba(245,197,66,.14);color:var(--gold2)}
   .prize-tab.done .amt{color:#34d399}
   .people-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:18px}
-  .mini-card{background:linear-gradient(180deg,rgba(56,42,17,.88),rgba(24,17,7,.94));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
+  .mini-card{background:linear-gradient(180deg,rgba(13,74,52,.85),rgba(6,42,30,.92));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
   .mini-card h3{margin:0 0 16px;font-size:21px;font-weight:900;color:#fff}
   .form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
   .form-grid label.f{color:var(--text);font-size:15px}
@@ -390,13 +391,13 @@
   }
 
   /* ---------- fullscreen / projection layout: use the whole screen ---------- */
-  :root{--item-h:clamp(96px,10.5vh,130px);--muted:#e2cf9f}
+  :root{--item-h:clamp(96px,10.5vh,130px);--muted:#bcdcc9}
   body{
     background:
-      radial-gradient(1500px 620px at 50% -160px, rgba(245,197,66,.22), transparent 62%),
-      radial-gradient(1200px 820px at 88% 112%, rgba(245,158,11,.15), transparent 62%),
-      radial-gradient(900px 700px at 4% 96%, rgba(18,185,129,.09), transparent 60%),
-      linear-gradient(160deg,#2a1c07 0%, var(--bg) 46%, #0a0602 100%);
+      radial-gradient(1500px 620px at 50% -160px, rgba(245,197,66,.20), transparent 62%),
+      radial-gradient(1200px 820px at 88% 112%, rgba(18,185,129,.16), transparent 62%),
+      radial-gradient(900px 700px at 4% 96%, rgba(18,185,129,.10), transparent 60%),
+      linear-gradient(160deg,#083623 0%, var(--bg) 46%, #02130c 100%);
     background-attachment:fixed;
   }
   .wrap{
@@ -451,7 +452,7 @@
   }
   .drum-item{
     font-size:clamp(52px,min(4.9vw,8.6vh),96px);line-height:1.08;
-    letter-spacing:.05em;color:#e9d9b4;
+    letter-spacing:.05em;color:#c9e4d4;
   }
   .drum-item.center{color:#ffffff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
   .drum-item.winner{color:var(--gold2);text-shadow:0 0 34px rgba(245,197,66,.65)}
@@ -566,7 +567,7 @@
   @media (max-width:600px){
     :root{--item-h:96px}
     .wrap{width:100%;padding:16px 12px 32px}
-    h1{font-size:32px}
+    h1{font-size:32px;white-space:normal;line-height:1.25;overflow-wrap:break-word}
     .subtitle{font-size:15.5px}
     .pill{padding:9px 14px;font-size:14.5px}
     .stat{padding:12px 16px}
@@ -651,220 +652,191 @@
     .prize-winner-tag{font-size:17px;padding:10px 12px}
   }
 
-  /* ---------- Liftoff identity: green tag + centred stage head ---------- */
-  .liftoff-tag{
-    display:inline-flex;align-items:center;vertical-align:middle;margin-left:14px;
-    padding:6px 18px;border-radius:999px;font-family:"Noto Sans TC",sans-serif;
-    font-size:clamp(14px,1.25vw,20px);font-weight:900;letter-spacing:.08em;
-    color:#052e1b;-webkit-text-fill-color:#052e1b;
-    background:linear-gradient(180deg,#5eead4,#22c55e);
-    box-shadow:0 4px 18px rgba(34,197,94,.4);filter:none;
-  }
-  .stage-head{flex-direction:column;gap:8px}
-  .prize-head{flex-direction:column;align-items:center;gap:2px}
-  .prize-amount{color:var(--gold2)}
-  @media (max-width:600px){.liftoff-tag{margin-left:8px;padding:5px 13px}}
-
-  /* ---------- one-screen fit: whole stage + wall + regions in 100vh ----------
-     Every block scales with viewport height (vh + clamp) so 1920×1080,
-     1600×900 and 1366×768 fullscreen all show everything without scrolling. */
+  /* ---------- one-page fit: whole stage + region stats on one screen ----------
+     Desktop / projection: every block scales with vh so 1920×1080, 1600×900
+     and 1366×768 fullscreen all show title → stats → stage → winners wall →
+     eight-region stats without scrolling. Phone keeps the stacked layout. */
   @media (min-width:1021px){
-    :root{--item-h:clamp(60px,9.2vh,104px);--drum-fs:clamp(46px,min(4.4vw,7.6vh),86px)}
-    .wrap{padding:clamp(8px,1.2vh,14px) clamp(12px,1vw,20px) clamp(8px,1.2vh,14px)}
+    :root{--item-h:clamp(62px,10.2vh,114px);--drum-fs:clamp(42px,min(4.1vw,6.3vh),78px)}
+    .wrap{width:min(1960px,99vw);padding:10px 14px}
+    :fullscreen .wrap{width:99vw}
 
-    /* header: title + subtitle on one line, nav pills on the next */
-    header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:clamp(6px,1vh,10px)}
-    .header-main{display:flex;align-items:center;gap:16px;flex:1 1 auto;min-width:0}
-    h1{font-size:clamp(32px,min(2.7vw,5vh),52px);white-space:nowrap}
-    .liftoff-tag{font-size:clamp(13px,1vw,17px);padding:5px 14px;margin-left:10px}
-    .rule{display:none}
-    .subtitle{font-size:clamp(14px,1.05vw,17px);white-space:nowrap}
-    .subtitle2{display:none}
-    header .topbar{flex:1 1 100%;justify-content:flex-start;flex-wrap:nowrap;gap:8px;margin:0}
-    .pill{padding:7px 14px;font-size:clamp(13.5px,.92vw,15.5px);min-height:37px;white-space:nowrap}
-    .volume-pill{padding:5px 12px;font-size:14px;min-height:37px;white-space:nowrap}
-    .volume-pill input[type=range]{width:76px}
+    /* header: title + subtitle left, nav on the same row */
+    header{flex-wrap:nowrap;align-items:center;margin-bottom:8px;gap:14px}
+    .header-main{flex:0 0 auto}
+    h1{font-size:clamp(28px,min(2.2vw,4.6vh),44px);white-space:nowrap;padding-right:.14em}
+    .rule{margin:5px 0 4px}
+    .subtitle{font-size:clamp(13.5px,min(1.05vw,2vh),17px);white-space:nowrap}
+    .subtitle2{font-size:14px}
+    header .topbar{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:7px;margin:0}
+    .pill{min-height:0;padding:8px 11px;font-size:clamp(13px,.85vw,15.5px);white-space:nowrap}
+    .volume-pill{min-height:0;padding:7px 11px;font-size:13.5px;white-space:nowrap}
+    .volume-pill input[type=range]{width:72px}
 
-    /* stats strip */
-    .stats{gap:12px;margin-bottom:clamp(8px,1.2vh,13px)}
-    .stat{padding:clamp(8px,1.3vh,14px) 16px;border-radius:15px}
-    .stat .label{font-size:14px}
-    .stat .value{font-size:clamp(28px,min(2.2vw,4.2vh),42px)}
+    /* stats strip: thin, label and number on one line */
+    .stats{gap:12px;margin-bottom:10px}
+    .stat{padding:7px 16px;border-radius:14px;align-items:baseline}
+    .stat .label{font-size:14px;white-space:nowrap}
+    .stat .value{font-size:clamp(26px,3.9vh,40px);line-height:1.05;white-space:nowrap}
 
-    .main-grid{gap:14px;align-items:stretch}
-    .card{padding:clamp(13px,1.9vh,21px) clamp(16px,1.3vw,24px);border-radius:20px}
-
-    /* stage: badge + prize name + prize on one line */
+    /* stage + winners wall, equal height */
+    .main-grid{grid-template-columns:minmax(0,1.9fr) minmax(350px,1fr);gap:16px;align-items:stretch}
+    .card{padding:14px 20px;border-radius:20px}
+    .card h2{font-size:clamp(21px,1.35vw,27px);white-space:nowrap}
     .stage{display:flex;flex-direction:column}
-    .stage-head{flex-direction:row;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap}
-    .prize-head{flex-direction:row;align-items:baseline;justify-content:center;gap:6px 18px;flex-wrap:wrap}
-    .badge{font-size:13.5px;padding:5px 13px;white-space:nowrap}
-    .prize-name{font-size:clamp(34px,min(3.1vw,5.3vh),56px);white-space:nowrap}
-    .prize-amount{font-size:clamp(22px,min(2vw,3.6vh),35px);white-space:nowrap}
-    .demo-note{font-size:13.5px;padding:5px 14px;margin:7px auto 0;max-width:none}
-    .demo-note button{min-height:24px}
+    .stage-head{flex-wrap:nowrap;gap:10px 18px}
+    .badge{font-size:13.5px;padding:5px 14px;white-space:nowrap}
+    .prize-head{flex-wrap:nowrap;gap:18px}
+    .prize-name{font-size:clamp(33px,min(2.9vw,5.2vh),56px);white-space:nowrap}
+    .prize-amount{font-size:clamp(23px,min(2vw,3.8vh),38px);white-space:nowrap}
+    .demo-note{max-width:none;margin:8px auto 0;padding:5px 14px;font-size:13.5px}
+    .drum-box{margin-top:10px;padding:8px 14px 6px}
+    .drum-hint{font-size:14.5px;min-height:20px;margin-bottom:2px}
+    .drum-viewport{height:calc(var(--item-h)*2.6)}
+    .win-banner{min-height:28px;margin:6px 0 0;font-size:clamp(18px,1.25vw,24px);line-height:1.35}
+    .draw-btn{align-self:center;margin-top:8px;padding:11px 60px;font-size:clamp(22px,1.6vw,30px)}
+    .action-menu{margin-top:8px;gap:12px}
+    .action-menu .btn{min-width:190px;padding:12px 20px;font-size:17.5px}
+    .prize-tabs{margin-top:auto;padding-top:12px;gap:10px}
+    .prize-tab{padding:7px 6px;font-size:15px;line-height:1.3}
+    .prize-tab .amt{font-size:13.5px}
+    .prize-tab.done .amt{font-size:13px}
 
-    /* drum: height follows the screen, centre name stays big */
-    .drum-box{margin-top:clamp(8px,1.2vh,13px);padding:8px 14px 6px;border-radius:18px}
-    .drum-hint{font-size:14.5px;min-height:19px;margin-bottom:2px}
-    .drum-viewport{height:calc(var(--item-h)*2.55)}
-    .win-banner{
-      font-size:clamp(18px,min(1.45vw,2.9vh),27px);line-height:1.3;
-      min-height:26px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    }
-    .draw-btn{
-      align-self:center;margin-top:8px;
-      padding:clamp(11px,1.7vh,17px) 58px;font-size:clamp(22px,min(1.8vw,3.4vh),32px);
-    }
-    .action-menu{margin-top:8px;gap:12px;flex-wrap:nowrap;width:100%}
-    .action-menu .btn{
-      flex:1 1 0;min-width:0;max-width:270px;white-space:nowrap;
-      padding:clamp(10px,1.6vh,15px) 14px;font-size:clamp(15.5px,1.1vw,18.5px);border-radius:13px;
-    }
-    .prize-tabs{gap:9px;margin-top:auto;padding-top:clamp(9px,1.4vh,14px)}
-    .prize-tab{padding:clamp(7px,1.1vh,11px) 6px;font-size:16px;border-radius:13px;line-height:1.3}
-    .prize-tab .amt{font-size:14px}
-    .prize-tab.done .amt{font-size:13.5px}
-
-    /* winners wall: compact rows spread to match the stage height */
-    aside.card{display:flex;flex-direction:column}
-    #winnersWall{display:flex;flex-direction:column;flex:1}
-    .card h2{font-size:clamp(21px,1.45vw,27px)}
+    .main-grid>aside{display:flex;flex-direction:column}
     .wall-head{margin-bottom:9px}
-    .wall-actions{gap:9px;margin-bottom:9px}
-    .btn{padding:9px 14px;font-size:15.5px;border-radius:12px}
-    .winner-row{
-      flex:1;align-items:center;gap:4px 12px;
-      padding:clamp(7px,1.1vh,11px) 14px;margin-top:8px;border-radius:14px;
-    }
-    .winner-row>div:first-child{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;min-width:0}
-    .winner-row .pname{font-size:18px}
-    .winner-row .pamt{font-size:13.5px;margin:0}
-    .winner-row .who{gap:2px 10px}
-    .winner-row .who .wname{font-size:clamp(21px,1.45vw,27px)}
-    .winner-row .who .wregion{font-size:clamp(17px,1.1vw,21px)}
+    .wall-actions{gap:10px;margin-bottom:9px}
+    .btn{min-height:0;padding:10px 14px;font-size:15.5px}
+    #winnersWall{display:flex;flex-direction:column;flex:1}
+    .winner-row{flex:1 1 auto;padding:7px 16px;margin-top:7px;border-radius:14px}
+    .winner-row .pname{font-size:17.5px}
+    .winner-row .pamt{font-size:13.5px;margin-top:1px}
+    .winner-row .who{gap:3px 12px}
+    .winner-row .who .wname{font-size:clamp(21px,1.35vw,26px)}
+    .winner-row .who .wregion{font-size:clamp(15.5px,1.05vw,19px)}
     .winner-row .pending{font-size:15.5px}
 
-    /* region stats: one compact row across the full width */
-    .regions-card{margin-top:clamp(9px,1.4vh,15px);padding-top:clamp(10px,1.5vh,16px);padding-bottom:clamp(10px,1.5vh,16px)}
-    .regions-head{margin-bottom:8px}
-    .regions-grid{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
-    .region-cell{padding:clamp(8px,1.2vh,13px) 6px;border-radius:14px;gap:1px 8px}
-    .region-cell .rname{font-size:15.5px}
-    .region-cell .rcount{font-size:clamp(26px,min(1.9vw,3.9vh),38px)}
-    .region-cell .rcount small{font-size:13.5px}
-    .region-cell .rstatus{font-size:13px}
-    footer{display:none}
-  }
-  @media (min-width:1700px) and (min-height:900px){
-    .subtitle2{display:inline-block;font-size:14px;margin:0;white-space:nowrap}
+    /* region stats: heading column left, eight cells one row right */
+    .regions-card{margin-top:12px;padding:12px 20px;display:flex;align-items:center;gap:18px}
+    .regions-head{flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:7px;margin:0;flex-wrap:nowrap}
+    .regions-head h2{white-space:normal;line-height:1.35;max-width:7.5em}
+    .regions-grid{flex:1;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+    .region-cell{padding:7px 6px;gap:2px 7px;border-radius:14px}
+    .region-cell .rname{font-size:15px;white-space:nowrap}
+    .region-cell .rcount{font-size:clamp(24px,3.5vh,36px);white-space:nowrap}
+    .region-cell .rstatus{font-size:13.5px;white-space:nowrap}
   }
 
-  /* short projection screens (1366×768 and below): extra-compact tier */
+  /* narrower desktops: shrink nav so title + nav stay on one row */
+  @media (min-width:1021px) and (max-width:1500px){
+    .pill{padding:7px 9px;font-size:12.5px}
+    .volume-pill{padding:6px 9px;font-size:12.5px;gap:6px}
+    .volume-pill input[type=range]{width:54px}
+    .volume-pill .vol-val{min-width:34px}
+  }
+  @media (min-width:1021px) and (max-width:1180px){
+    h1{font-size:23px}
+    .subtitle{font-size:12.5px}
+    .pill{padding:6px 8px;font-size:12px}
+    .volume-pill{padding:5px 8px;font-size:12.5px}
+    .volume-pill input[type=range]{width:48px}
+  }
+
+  /* tall projection screens (1080p): use the extra height, still one page */
+  @media (min-width:1021px) and (min-height:980px){
+    :root{--item-h:clamp(100px,11.4vh,128px);--drum-fs:clamp(64px,min(4.4vw,7.2vh),88px)}
+    .wrap{padding:14px 16px}
+    h1{font-size:clamp(38px,min(2.45vw,5vh),50px)}
+    .stat{padding:9px 18px}
+    .stat .value{font-size:clamp(36px,4.2vh,46px)}
+    .card{padding:18px 24px}
+    .prize-name{font-size:clamp(46px,min(3.2vw,5.8vh),64px)}
+    .prize-amount{font-size:clamp(30px,min(2.2vw,4.2vh),44px)}
+    .drum-box{margin-top:12px;padding:10px 16px 8px}
+    .win-banner{min-height:34px;font-size:clamp(21px,1.4vw,27px)}
+    .draw-btn{margin-top:10px;padding:14px 72px;font-size:clamp(26px,1.8vw,34px)}
+    .action-menu .btn{padding:14px 24px;font-size:19px}
+    .prize-tab{padding:9px 6px;font-size:16.5px}
+    .prize-tab .amt{font-size:14.5px}
+    .btn{padding:12px 16px;font-size:16.5px}
+    .winner-row .pname{font-size:19px}
+    .winner-row .who .wname{font-size:clamp(24px,1.5vw,29px)}
+    .winner-row .who .wregion{font-size:clamp(17px,1.15vw,21px)}
+    .regions-card{margin-top:14px;padding:14px 22px}
+    .region-cell{padding:9px 6px}
+    .region-cell .rname{font-size:16.5px}
+    .region-cell .rcount{font-size:clamp(30px,3.8vh,42px)}
+    .region-cell .rstatus{font-size:14.5px}
+  }
+
+  /* short screens (≤820px tall, e.g. 1366×768): compact tier */
   @media (min-width:1021px) and (max-height:820px){
-    :root{--item-h:clamp(54px,8.8vh,72px);--drum-fs:clamp(42px,min(4vw,7vh),58px)}
-    .wrap{padding-top:8px;padding-bottom:8px}
-    header{gap:5px 14px;margin-bottom:7px}
-    h1{font-size:32px}
-    .subtitle{font-size:14px}
-    .pill{padding:6px 11px;font-size:13.5px;min-height:34px}
-    .volume-pill{padding:4px 10px;font-size:13.5px;min-height:34px}
-    .volume-pill input[type=range]{width:62px}
-    .stats{gap:10px;margin-bottom:9px}
-    .stat{padding:7px 14px}
+    :root{--item-h:clamp(58px,10.4vh,86px);--drum-fs:clamp(38px,min(3.9vw,6.1vh),54px)}
+    .wrap{padding:8px 12px}
+    header{margin-bottom:6px}
+    h1{font-size:clamp(26px,min(2.05vw,4.2vh),33px)}
+    .rule{margin:4px 0 3px}
+    .subtitle{font-size:13.5px}
+    .subtitle2{display:none}
+    .stats{gap:10px;margin-bottom:8px}
+    .stat{padding:6px 14px}
     .stat .label{font-size:13px}
-    .stat .value{font-size:27px}
-    .card{padding:11px 16px}
-    .badge{font-size:12.5px;padding:4px 11px}
-    .prize-name{font-size:33px}
-    .prize-amount{font-size:22px}
-    .demo-note{font-size:12.5px;padding:4px 10px;margin-top:6px}
-    .drum-box{margin-top:7px;padding:6px 12px 4px}
-    .drum-hint{font-size:13px;min-height:17px}
-    .drum-viewport{height:calc(var(--item-h)*2.5)}
-    .win-banner{font-size:17.5px;min-height:23px;margin-top:5px}
-    .draw-btn{margin-top:6px;padding:9px 46px;font-size:21px}
+    .stat .value{font-size:clamp(24px,3.6vh,30px)}
+    .card{padding:12px 18px}
+    .card h2{font-size:21px}
+    .badge{font-size:12.5px;padding:4px 12px}
+    .prize-name{font-size:clamp(30px,min(2.7vw,4.9vh),40px)}
+    .prize-amount{font-size:clamp(21px,min(1.9vw,3.6vh),29px)}
+    .demo-note{margin-top:6px;padding:4px 12px;font-size:12.5px}
+    .drum-box{margin-top:8px;padding:6px 12px 4px}
+    .drum-hint{font-size:13.5px;min-height:18px}
+    .win-banner{min-height:24px;margin-top:4px;font-size:17.5px}
+    .draw-btn{margin-top:6px;padding:9px 52px;font-size:21px}
     .action-menu{margin-top:6px}
-    .action-menu .btn{padding:8px 12px;font-size:15px}
-    .prize-tabs{padding-top:8px;gap:8px}
+    .action-menu .btn{min-width:170px;padding:10px 16px;font-size:16px}
+    .prize-tabs{padding-top:9px;gap:8px}
     .prize-tab{padding:6px 5px;font-size:14.5px}
     .prize-tab .amt{font-size:13px}
-    .card h2{font-size:20px}
+    .wall-head{margin-bottom:7px}
+    .wall-actions{margin-bottom:7px}
     .btn{padding:8px 12px;font-size:14.5px}
-    .winner-row{padding:6px 12px;margin-top:7px}
-    .winner-row .pname{font-size:16px}
-    .winner-row .pamt{font-size:12.5px}
-    .winner-row .who .wname{font-size:20px}
-    .winner-row .who .wregion{font-size:16px}
-    .regions-card{margin-top:9px;padding-top:9px;padding-bottom:9px}
+    .winner-row{padding:6px 14px;margin-top:6px}
+    .winner-row .pname{font-size:16.5px}
+    .winner-row .pamt{font-size:13px}
+    .winner-row .who .wname{font-size:21px}
+    .winner-row .who .wregion{font-size:15.5px}
+    .regions-card{margin-top:10px;padding:10px 16px;gap:14px}
     .region-cell{padding:6px 5px}
     .region-cell .rname{font-size:14.5px}
     .region-cell .rcount{font-size:24px}
     .region-cell .rstatus{font-size:12.5px}
   }
 
-  /* ---------- Liftoff brand badge: effervescent tablet + lightning ---------- */
-  .liftoff-badge{
-    position:relative;display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;
-    max-width:100%;padding:7px 26px 7px 12px;border-radius:999px;overflow:hidden;
-    background:linear-gradient(115deg,#043d2c 0%,#047857 36%,#10b981 70%,#65a30d 115%);
-    border:2px solid rgba(245,197,66,.92);
-    box-shadow:
-      0 8px 26px rgba(16,185,129,.38),0 3px 10px rgba(0,0,0,.4),
-      inset 0 1px 0 rgba(255,255,255,.5),inset 0 -10px 18px rgba(0,0,0,.2);
-    vertical-align:middle;white-space:nowrap;
-  }
-  .liftoff-badge::before{
-    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 46%);
-  }
-  .liftoff-badge::after{
-    content:"";position:absolute;top:-40%;left:12%;width:34%;height:180%;
-    transform:rotate(18deg);pointer-events:none;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
-  }
-  .liftoff-badge svg{
-    position:relative;z-index:1;flex:0 0 auto;
-    width:clamp(38px,2.7vw,48px);height:clamp(38px,2.7vw,48px);
-    filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));
-  }
-  .liftoff-word{
-    position:relative;z-index:1;
-    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-    font-size:clamp(21px,1.6vw,29px);font-weight:900;font-style:italic;
-    letter-spacing:.13em;line-height:1;color:#ffffff;
-    text-shadow:0 2px 8px rgba(0,0,0,.4);
-  }
-  .liftoff-divider{
-    position:relative;z-index:1;flex:0 0 auto;width:2px;height:28px;border-radius:2px;
-    background:linear-gradient(180deg,transparent,rgba(254,240,138,.95),transparent);
-  }
-  .liftoff-cn{
-    position:relative;z-index:1;
-    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-    font-size:clamp(20px,1.5vw,27px);font-weight:900;letter-spacing:.16em;line-height:1;
-    color:#fef08a;text-shadow:0 2px 8px rgba(0,0,0,.4);
-  }
-  @media (min-width:1021px){
-    .header-main{flex-wrap:wrap;gap:8px 18px}
-    .header-main h1{flex:0 0 auto}
-  }
-  @media (min-width:1021px) and (max-height:820px){
-    .liftoff-badge{gap:9px;padding:5px 19px 5px 9px;border-width:1.5px}
-    .liftoff-badge svg{width:33px;height:33px}
-    .liftoff-word{font-size:19px}
-    .liftoff-divider{height:21px}
-    .liftoff-cn{font-size:18px}
-  }
-  @media (max-width:1020px){
-    .liftoff-badge{margin:12px 0 4px}
-  }
-  @media (max-width:600px){
-    .liftoff-badge{gap:9px;padding:6px 19px 6px 10px;margin-top:10px}
-    .liftoff-badge svg{width:36px;height:36px}
-    .liftoff-word{font-size:20px;letter-spacing:.1em}
-    .liftoff-divider{height:22px}
-    .liftoff-cn{font-size:19px;letter-spacing:.12em}
+  /* very short windows (browser chrome showing): one more squeeze */
+  /* refined gold trophy icon (inline SVG, replaces the emoji glyph) */
+  .trophy-icon{width:1.14em;height:1.14em;vertical-align:-.2em;margin:0 .05em;
+    filter:drop-shadow(0 2px 6px rgba(245,197,66,.45))}
+  h2 .trophy-icon{width:1.02em;height:1.02em;margin:0 .14em 0 0}
+
+  @media (min-width:1021px) and (max-height:700px){
+    :root{--item-h:clamp(52px,9.8vh,68px);--drum-fs:clamp(34px,min(3.6vw,5.8vh),46px)}
+    .subtitle{font-size:12.5px}
+    .stat .label{font-size:12.5px}
+    .stat .value{font-size:23px}
+    .prize-name{font-size:clamp(27px,min(2.5vw,4.6vh),34px)}
+    .prize-amount{font-size:clamp(19px,min(1.8vw,3.4vh),25px)}
+    .win-banner{min-height:22px;font-size:16.5px}
+    .draw-btn{padding:8px 46px;font-size:19.5px}
+    .action-menu .btn{padding:9px 14px;font-size:15px}
+    .prize-tab{padding:5px 4px;font-size:13.5px}
+    .prize-tab .amt{font-size:12.5px}
+    .btn{padding:7px 11px;font-size:14px}
+    .winner-row{padding:5px 12px}
+    .winner-row .pname{font-size:15.5px}
+    .winner-row .pamt{font-size:12.5px}
+    .winner-row .who .wname{font-size:19.5px}
+    .winner-row .who .wregion{font-size:14.5px}
+    .regions-card{padding:8px 14px}
+    .region-cell .rcount{font-size:21px}
   }
   /* ---------- 3D cylinder reel + two-stage draw button ----------
      Names sit on a cylinder surface: JS places each row with rotateX /
@@ -872,8 +844,8 @@
      and gold while rows above/below shrink, fade and tilt away. */
   .drum-box{
     background:
-      radial-gradient(640px 280px at 50% 50%,rgba(245,197,66,.16),transparent 72%),
-      linear-gradient(180deg,#0d0803 0%,#2b1f0d 24%,#453113 50%,#2b1f0d 76%,#0d0803 100%);
+      radial-gradient(640px 280px at 50% 50%,rgba(18,185,129,.14),transparent 72%),
+      linear-gradient(180deg,#020f09 0%,#05301f 24%,#0a4a30 50%,#05301f 76%,#020f09 100%);
   }
   .drum-viewport{
     perspective:920px;perspective-origin:50% 50%;
@@ -912,54 +884,300 @@
   @media (prefers-reduced-motion:reduce){
     .draw-btn.extract{animation:none}
   }
+
+  /* ---------- prize amounts: big, bright gold, count-aware ----------
+     The $ figure in the winners wall and in the prize tabs is the loudest
+     text in its row (larger than the prize name), in vivid gold with a soft
+     glow. --amt-scale shrinks it automatically as prizes are added (6–10)
+     so the one-page projection layout never overflows or truncates. */
+  :root{--pamt-fs:26px;--tab-amt-fs:22px;--amt-scale:1}
+  .prize-amount{color:#ffd23f;text-shadow:0 0 18px rgba(255,210,63,.35)}
+  .winner-row>div:first-child{flex:0 1 auto;min-width:0}
+  .winner-row .pname{line-height:1.25}
+  .winner-row .pamt{
+    color:#ffe9a8;font-weight:900;letter-spacing:.05em;line-height:1.15;
+    font-size:calc(var(--pamt-fs)*.58*var(--amt-scale));margin-top:2px;white-space:nowrap;
+  }
+  .winner-row .pamt .amt-num{
+    font-size:calc(var(--pamt-fs)*var(--amt-scale));color:#ffd23f;font-weight:900;
+    letter-spacing:.01em;font-variant-numeric:tabular-nums;
+    text-shadow:0 0 14px rgba(255,210,63,.5),0 1px 0 rgba(0,0,0,.4);
+  }
+  /* already drawn: vivid gold/green row, amount stays bright and readable */
+  .winner-row.filled{
+    border-color:rgba(245,197,66,.7);
+    background:linear-gradient(180deg,rgba(245,197,66,.18),rgba(18,185,129,.12));
+    box-shadow:inset 0 0 22px rgba(245,197,66,.10);
+  }
+  .winner-row.filled .pamt{color:#fff3c4}
+  .winner-row.filled .pamt .amt-num{
+    color:#ffe14d;text-shadow:0 0 16px rgba(255,225,77,.65),0 1px 0 rgba(0,0,0,.45);
+  }
+  .prize-tab .amt{opacity:1;color:#ffe9a8;line-height:1.15;margin-top:2px}
+  .prize-tab .amt .amt-num{
+    display:block;font-size:calc(var(--tab-amt-fs)*var(--amt-scale));
+    color:#ffd23f;font-weight:900;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    text-shadow:0 0 12px rgba(255,210,63,.45),0 1px 0 rgba(0,0,0,.4);
+  }
+  .prize-tab.current .amt .amt-num,
+  .prize-tab.done .amt .amt-num{color:#ffe14d}
+  .prize-tab.done{opacity:.85}
+  .prize-tab .amt-who{
+    display:block;margin-top:2px;font-size:13px;font-weight:800;
+    color:#4ade80;line-height:1.3;overflow-wrap:break-word;
+  }
+  /* more prizes → proportionally smaller amounts (and names), never overflow */
+  #winnersWall[data-count="6"],#prizeTabs[data-count="6"]{--amt-scale:.92}
+  #winnersWall[data-count="7"],#prizeTabs[data-count="7"]{--amt-scale:.86}
+  #winnersWall[data-count="8"],#prizeTabs[data-count="8"]{--amt-scale:.80}
+  #winnersWall[data-count="9"],#prizeTabs[data-count="9"]{--amt-scale:.74}
+  #winnersWall[data-count="10"],#prizeTabs[data-count="10"]{--amt-scale:.68}
+  #winnersWall[data-count="6"] .pname,#winnersWall[data-count="7"] .pname{font-size:16.5px}
+  #winnersWall[data-count="8"] .pname{font-size:15.5px}
+  #winnersWall[data-count="9"] .pname{font-size:15px}
+  #winnersWall[data-count="10"] .pname{font-size:14.5px}
+  #winnersWall[data-count="8"] .winner-row,
+  #winnersWall[data-count="9"] .winner-row,
+  #winnersWall[data-count="10"] .winner-row{padding-top:5px;padding-bottom:5px;margin-top:6px}
+  #winnersWall[data-count="8"] .who .wname{font-size:20px}
+  #winnersWall[data-count="9"] .who .wname{font-size:19px}
+  #winnersWall[data-count="10"] .who .wname{font-size:18px}
+  #winnersWall[data-count="8"] .pending,
+  #winnersWall[data-count="9"] .pending,
+  #winnersWall[data-count="10"] .pending{font-size:14px}
+  #prizeTabs[data-count="8"] .prize-tab,
+  #prizeTabs[data-count="9"] .prize-tab,
+  #prizeTabs[data-count="10"] .prize-tab{font-size:13.5px;padding-left:4px;padding-right:4px}
+  #prizeTabs[data-count="8"] .amt-who,
+  #prizeTabs[data-count="9"] .amt-who,
+  #prizeTabs[data-count="10"] .amt-who{font-size:12px}
+  #prizeTabs[data-count="8"] .prize-tab{font-size:12.5px}
+  #prizeTabs[data-count="9"] .prize-tab,
+  #prizeTabs[data-count="10"] .prize-tab{font-size:12px;letter-spacing:0}
+  /* 7–10 prizes: each wall row becomes a single line (name + amount side by
+     side) so ten rows plus the region stats still fit on one screen */
+  #winnersWall[data-count="7"] .winner-row,
+  #winnersWall[data-count="8"] .winner-row,
+  #winnersWall[data-count="9"] .winner-row,
+  #winnersWall[data-count="10"] .winner-row{padding-top:5px;padding-bottom:5px}
+  #winnersWall[data-count="7"] .winner-row>div:first-child,
+  #winnersWall[data-count="8"] .winner-row>div:first-child,
+  #winnersWall[data-count="9"] .winner-row>div:first-child,
+  #winnersWall[data-count="10"] .winner-row>div:first-child{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  }
+  #winnersWall[data-count="7"] .pamt,
+  #winnersWall[data-count="8"] .pamt,
+  #winnersWall[data-count="9"] .pamt,
+  #winnersWall[data-count="10"] .pamt{margin-top:0}
+
+  @media (min-width:1021px){
+    :root{--pamt-fs:27px;--tab-amt-fs:23px}
+    .prize-tab{padding-top:6px;padding-bottom:6px}
+    .winner-row{padding-top:6px;padding-bottom:6px}
+    /* 6–10 tabs stay on one row, each column shrinks evenly */
+    #prizeTabs[data-count="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+    #prizeTabs[data-count="7"]{grid-template-columns:repeat(7,minmax(0,1fr))}
+    #prizeTabs[data-count="8"]{grid-template-columns:repeat(8,minmax(0,1fr))}
+    #prizeTabs[data-count="9"]{grid-template-columns:repeat(9,minmax(0,1fr))}
+    #prizeTabs[data-count="10"]{grid-template-columns:repeat(10,minmax(0,1fr))}
+    /* 8–10 prizes: wall buttons share one compact row, freeing height
+       for the extra winner rows so everything stays on one page */
+    aside[data-count="8"],aside[data-count="9"],aside[data-count="10"]{
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-content:start;
+    }
+    aside[data-count="8"] .wall-head,
+    aside[data-count="9"] .wall-head,
+    aside[data-count="10"] .wall-head{grid-column:1/-1;margin-bottom:2px}
+    aside[data-count="8"] .wall-actions,
+    aside[data-count="9"] .wall-actions,
+    aside[data-count="10"] .wall-actions{display:contents}
+    aside[data-count="8"] .btn,
+    aside[data-count="9"] .btn,
+    aside[data-count="10"] .btn{padding:9px 8px;font-size:14px;line-height:1.3}
+    aside[data-count="8"] #winnersWall,
+    aside[data-count="9"] #winnersWall,
+    aside[data-count="10"] #winnersWall{grid-column:1/-1}
+  }
+  @media (min-width:1021px) and (min-height:980px){
+    :root{--pamt-fs:31px;--tab-amt-fs:25px}
+  }
+  @media (min-width:1021px) and (max-height:820px){
+    :root{--pamt-fs:23px;--tab-amt-fs:20px}
+  }
+  @media (min-width:1021px) and (max-height:700px){
+    :root{--pamt-fs:21px;--tab-amt-fs:18.5px}
+  }
+  @media (max-width:600px){
+    :root{--pamt-fs:26px;--tab-amt-fs:21px}
+    /* phone stacks/wraps, so amounts stay big even with many prizes */
+    #winnersWall[data-count],#prizeTabs[data-count]{--amt-scale:.95}
+    #winnersWall[data-count] .pname{font-size:18px}
+  }
+
+  /* ---------- iPad / fit-to-viewport stage ----------
+     The stage is a fixed-height flex column (100dvh): header, stats,
+     stage + winners wall and the region strip always share exactly one
+     screen — iPad 1024×768 / 1180×820 / 1366×1024 and 16:9 alike.
+     The drum viewport and the winner rows are the flexible parts, so
+     shorter screens shrink the reel instead of pushing the bottom
+     region stats off-screen. Management/settings keep normal scrolling.
+     Safe margins: extra top padding plus a left indent on the title
+     block keep the title and subtitle clear of the app chrome (the
+     close ✕ overlaid at the top-left in fullscreen). */
+  .header-main{padding-left:56px}
+  @media (min-width:701px){
+    :root{
+      --pamt-fs:clamp(18px,2.9vh,31px);
+      --tab-amt-fs:clamp(15px,2.5vh,25px);
+    }
+    .wrap{
+      width:min(1960px,100%);
+      padding:clamp(38px,4.5vh,52px) 14px 30px;
+      padding-top:max(clamp(38px,4.5vh,52px),calc(env(safe-area-inset-top,0px) + 18px));
+    }
+    :fullscreen .wrap{width:100%}
+    /* prize tabs: always one row, columns share the width evenly */
+    .prize-tabs{grid-template-columns:repeat(var(--prize-count,5),minmax(0,1fr))}
+    .prize-tab{min-width:0}
+    /* region stats: always one row of equal cells, never wraps */
+    .regions-grid{grid-template-columns:repeat(var(--region-count,8),minmax(0,1fr))}
+    .region-cell{min-width:0}
+    .region-cell .rname{font-size:clamp(13px,min(1.15vw,2vh),17px)}
+    .region-cell .rcount{font-size:clamp(21px,min(2vw,3.6vh),38px)}
+    .region-cell .rstatus{font-size:clamp(11.5px,min(1vw,1.8vh),14.5px)}
+  }
+  /* one-screen lock (iPad heights and up); shorter windows scroll
+     normally instead of clipping or overlapping blocks */
+  @media (min-width:701px) and (min-height:641px){
+    body.stage-active{height:100vh;height:100dvh;overflow:hidden;padding-bottom:0}
+    body.stage-active .wrap{
+      height:100%;display:flex;flex-direction:column;
+      padding-bottom:max(10px,env(safe-area-inset-bottom,0px));
+    }
+    body.stage-active header,
+    body.stage-active .stats{flex:0 0 auto}
+    body.stage-active #view-stage.show{
+      display:flex;flex-direction:column;flex:1 1 auto;min-height:0;
+    }
+    body.stage-active .main-grid{
+      flex:1 1 auto;min-height:0;align-items:stretch;
+      grid-template-rows:minmax(0,1fr);
+    }
+    body.stage-active .main-grid>.card{min-height:0;overflow:hidden}
+    body.stage-active .regions-card{flex:0 0 auto}
+    body.stage-active footer{display:none}
+    .stage{display:flex;flex-direction:column;min-height:0}
+    .stage-head,.demo-note,.win-banner,.draw-btn,.action-menu,.prize-tabs{flex:0 0 auto}
+    .drum-box{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+    .drum-viewport{flex:1 1 auto;min-height:78px;height:auto}
+    .main-grid>aside{display:flex;flex-direction:column;min-height:0}
+    #winnersWall{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+    .winner-row{flex:1 1 0;min-height:0}
+  }
+  /* tablet widths (iPad portrait & landscape): stage and wall stay
+     side by side with vw-scaled type instead of stacking off-screen */
+  @media (min-width:701px) and (max-width:1020px){
+    .wrap{padding-left:12px;padding-right:12px}
+    header{flex-wrap:nowrap;align-items:center;margin-bottom:8px;gap:12px}
+    .header-main{flex:0 0 auto}
+    h1{font-size:clamp(24px,3.5vw,34px);white-space:nowrap}
+    .rule{margin:5px 0 4px}
+    .subtitle{display:block;font-size:13px;white-space:nowrap}
+    header .subtitle2{display:none}
+    header .topbar{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:7px;margin:0}
+    .pill{min-height:0;padding:7px 10px;font-size:12.5px;white-space:nowrap}
+    .volume-pill{min-height:0;padding:6px 9px;font-size:12.5px;white-space:nowrap}
+    .volume-pill input[type=range]{width:52px}
+    .stats{grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+    .stat{padding:7px 12px;border-radius:14px}
+    .stat .label{font-size:12.5px;white-space:nowrap}
+    .stat .value{font-size:clamp(22px,3.4vh,34px);line-height:1.05;white-space:nowrap}
+    .main-grid{grid-template-columns:minmax(0,1.7fr) minmax(258px,1fr);gap:12px}
+    .card{padding:14px 16px;border-radius:20px}
+    .card h2{font-size:21px;white-space:nowrap}
+    .stage-head{flex-wrap:wrap;gap:8px 14px}
+    .badge{font-size:12.5px;padding:5px 12px;white-space:nowrap}
+    .prize-head{flex-wrap:wrap;gap:4px 14px}
+    .prize-name{font-size:clamp(30px,min(4vw,4.6vh),42px);white-space:nowrap}
+    .prize-amount{font-size:clamp(21px,min(2.8vw,3.4vh),30px);white-space:nowrap}
+    .demo-note{max-width:none;margin:8px auto 0;padding:5px 12px;font-size:12.5px}
+    .drum-box{margin-top:10px;padding:8px 12px 6px}
+    .drum-hint{font-size:13.5px;min-height:19px;margin-bottom:2px}
+    :root{--drum-fs:clamp(34px,min(5.2vw,6.2vh),58px)}
+    .win-banner{min-height:26px;margin:6px 0 0;font-size:clamp(16px,2vw,21px);line-height:1.35}
+    .draw-btn{align-self:center;margin-top:8px;padding:11px 44px;font-size:clamp(20px,2.6vw,27px)}
+    .action-menu{margin-top:8px;gap:10px;flex-wrap:nowrap}
+    .action-menu .btn{flex:1 1 0;min-width:0;padding:12px 6px;font-size:15px;white-space:nowrap}
+    .prize-tabs{margin-top:12px;gap:8px}
+    .prize-tab{padding:7px 4px;font-size:14px;line-height:1.3}
+    .wall-head{margin-bottom:9px}
+    .wall-actions{gap:9px;margin-bottom:9px}
+    .btn{min-height:0;padding:10px 12px;font-size:14.5px}
+    .winner-row{padding:7px 13px;margin-top:7px;border-radius:14px}
+    .winner-row .pname{font-size:16px}
+    .winner-row .who{gap:3px 10px}
+    .winner-row .who .wname{font-size:clamp(19px,2.4vw,24px)}
+    .winner-row .who .wregion{font-size:clamp(14.5px,1.9vw,18px)}
+    .winner-row .pending{font-size:14.5px}
+    .regions-card{margin-top:12px;padding:11px 16px;display:flex;flex-direction:column;gap:9px}
+    .regions-head{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:0;flex-wrap:nowrap}
+    .regions-head h2{white-space:nowrap}
+    .regions-head .badge{white-space:nowrap}
+    .regions-grid{gap:8px}
+    .region-cell{padding:7px 4px;gap:2px 6px;border-radius:14px}
+    .key-hint{display:none}
+  }
+  /* phone: keep the stacked layout, but still clear the top-left chrome */
+  @media (max-width:700px){
+    .wrap{padding-top:max(46px,calc(env(safe-area-inset-top,0px) + 20px))}
+    .header-main{padding-left:52px}
+  }
 </style>
 </head>
-<body>
+<body class="stage-active">
 <canvas id="confetti"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="trophyGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f5c542"/>
+      <stop offset="1" stop-color="#c8912a"/>
+    </linearGradient>
+    <linearGradient id="trophyGoldSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0a92e"/><stop offset=".5" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#b57e1e"/>
+    </linearGradient>
+    <symbol id="icon-trophy" viewBox="0 0 64 64">
+      <path d="M17 13c-6.5 0-10 3.4-10 8.2C7 28 12.4 33 19 34.2l1.6-5.4C16.2 28 12 25.2 12 21.4c0-2.3 1.7-3.9 5-3.9z" fill="url(#trophyGoldSide)"/>
+      <path d="M47 13c6.5 0 10 3.4 10 8.2 0 6.8-5.4 11.8-12 13l-1.6-5.4c4.4-.8 8.6-3.6 8.6-7.4 0-2.3-1.7-3.9-5-3.9z" fill="url(#trophyGoldSide)"/>
+      <path d="M16 5h32v11c0 10.5-6.8 18-16 18S16 26.5 16 16z" fill="url(#trophyGold)"/>
+      <rect x="14.5" y="3.5" width="35" height="5" rx="2.5" fill="url(#trophyGoldSide)"/>
+      <ellipse cx="24" cy="15" rx="3.4" ry="7.5" fill="#fff8dc" opacity=".55" transform="rotate(-8 24 15)"/>
+      <path d="M32 12.5l1.9 4 4.4.6-3.2 3 .8 4.4-3.9-2.1-3.9 2.1.8-4.4-3.2-3 4.4-.6z" fill="#fff3c4" opacity=".95"/>
+      <path d="M28.5 33.5h7l1.2 8H27.3z" fill="url(#trophyGoldSide)"/>
+      <path d="M22 41.5h20l2.4 6H19.6z" fill="url(#trophyGold)"/>
+      <rect x="17" y="47.5" width="30" height="6.5" rx="2" fill="url(#trophyGoldSide)"/>
+      <rect x="20" y="49.6" width="24" height="2.2" rx="1.1" fill="#7a5510" opacity=".55"/>
+      <path d="M53 2l.9 2.6L56.5 5.5l-2.6.9L53 9l-.9-2.6L49.5 5.5l2.6-.9z" fill="#ffe08a"/>
+      <path d="M9 38l.7 2 2 .7-2 .7L9 43.4l-.7-2-2-.7 2-.7z" fill="#ffe08a" opacity=".9"/>
+    </symbol>
+  </defs>
+</svg>
 <div class="wrap">
   <header>
     <div class="header-main">
-      <h1>P-ONE 總部加碼</h1>
-      <span class="liftoff-badge" role="img" aria-label="LIFTOFF 發泡錠">
-        <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="liftoffTablet" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fef9c3"/>
-              <stop offset=".55" stop-color="#fde68a"/>
-              <stop offset="1" stop-color="#f59e0b"/>
-            </linearGradient>
-            <linearGradient id="liftoffBolt" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff7cc"/>
-              <stop offset=".55" stop-color="#facc15"/>
-              <stop offset="1" stop-color="#f97316"/>
-            </linearGradient>
-          </defs>
-          <circle cx="38" cy="7" r="3.1" fill="rgba(255,255,255,.9)"/>
-          <circle cx="45.5" cy="13.5" r="2.2" fill="rgba(255,255,255,.75)"/>
-          <circle cx="33" cy="13" r="1.8" fill="rgba(255,255,255,.65)"/>
-          <circle cx="44" cy="21" r="1.5" fill="rgba(255,255,255,.55)"/>
-          <circle cx="21" cy="31" r="16" fill="url(#liftoffTablet)" stroke="#fff7d6" stroke-width="2"/>
-          <circle cx="21" cy="31" r="11.5" fill="none" stroke="rgba(180,83,9,.38)" stroke-width="1.6" stroke-dasharray="3 3"/>
-          <circle cx="14" cy="25" r="1.7" fill="rgba(180,83,9,.35)"/>
-          <circle cx="17" cy="37" r="1.4" fill="rgba(180,83,9,.3)"/>
-          <circle cx="27" cy="39" r="1.2" fill="rgba(180,83,9,.3)"/>
-          <polygon points="28,7 16.5,28 24.5,28 20,45 37,22.5 28.5,22.5"
-            fill="url(#liftoffBolt)" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round"/>
-        </svg>
-        <span class="liftoff-word">LIFTOFF</span>
-        <span class="liftoff-divider" aria-hidden="true"></span>
-        <span class="liftoff-cn">發泡錠</span>
-      </span>
+      <h1 aria-label="P-ONE 團隊 體重管理挑戰賽">P-ONE 團隊 <svg class="trophy-icon" aria-hidden="true"><use href="#icon-trophy"/></svg> 體重管理挑戰賽</h1>
       <div class="rule"></div>
-      <p class="subtitle" id="subtitleBoxes">每場 5 盒發泡錠</p>
-      <p class="subtitle2">一次一盒依序揭曉・中獎即排除不重複</p>
+      <p class="subtitle">現金特別獎現場抽獎系統・一次一獎依序揭曉・中獎即排除不重複</p>
+      <p class="subtitle2">打造事業運轉・絕佳創業機會</p>
     </div>
     <nav class="topbar" aria-label="主要功能">
       <button class="pill" id="soundToggle" type="button"><span class="dot"></span><span id="soundLabel">音效開</span></button>
       <button class="pill" id="soundPreview" type="button">🎵 試聽音效</button>
-      <label class="volume-pill" for="volumeSlider" title="調整音效音量（會記住設定）"><span id="volumeIcon">🔊</span> 音量 <input type="range" id="volumeSlider" min="0" max="100" step="5" value="80" aria-label="音效音量"><span class="vol-val" id="volumeLabel">80%</span></label>
+      <label class="volume-pill" for="volumeSlider" title="調整音效音量（會記住設定，拉滿也不破聲）"><span id="volumeIcon">🔊</span> 音量 <input type="range" id="volumeSlider" min="0" max="100" step="5" value="80" aria-label="音效音量"><span class="vol-val" id="volumeLabel">80%</span></label>
       <button class="pill active" data-view="stage" type="button">🎯 抽獎主舞台</button>
-      <button class="pill" data-view="people" type="button">👥 參加者名單管理</button>
+      <button class="pill" data-view="people" type="button">👥 參賽者名單管理</button>
       <button class="pill" data-view="settings" type="button">⚙️ 獎項與區域設定</button>
       <button class="pill" id="fullscreenBtn" type="button">⛶ 全螢幕</button>
     </nav>
@@ -968,7 +1186,7 @@
   <section class="stats" aria-label="抽獎統計">
     <div class="stat"><div class="label">剩餘可抽 / 有效總人數</div><div class="value" id="statPeople">0 <small>/ 0 人</small></div></div>
     <div class="stat"><div class="label">已抽出獎項進度</div><div class="value" id="statProgress">0 <small>/ 5 個獎項</small></div></div>
-    <div class="stat"><div class="label">本場總獎品數</div><div class="value gold" id="statPool">5 盒發泡錠</div></div>
+    <div class="stat"><div class="label">特別獎總獎金池</div><div class="value gold" id="statPool">$0</div></div>
     <div class="stat"><div class="label">已失去其他資格人數</div><div class="value" id="statWinners">0 <small>位已中獎</small></div></div>
   </section>
 
@@ -979,11 +1197,11 @@
         <div class="stage-head">
           <span class="badge" id="stageBadge">✨ 目前準備抽出</span>
           <div class="prize-head">
-            <h2 class="prize-name" id="stagePrizeName">🎁 第 1 盒發泡錠</h2>
-            <div class="prize-amount" id="stagePrizeAmount">獎品：Liftoff 發泡錠 1 盒</div>
+            <h2 class="prize-name" id="stagePrizeName">第五特別獎</h2>
+            <div class="prize-amount" id="stagePrizeAmount">獎金 $1,600</div>
           </div>
         </div>
-        <div class="demo-note" id="demoNote">目前是示範名單，可先試抽看看效果。正式活動前請到「參加者名單管理」<button type="button" id="demoClearLink">一鍵清空換成正式名單</button></div>
+        <div class="demo-note" id="demoNote">目前是示範名單，可先試抽看看效果。正式活動前請到「參賽者名單管理」<button type="button" id="demoClearLink">一鍵清空換成正式名單</button></div>
 
         <div class="drum-box">
           <p class="drum-hint" id="drumHint">按「開始滾動」，準備好再按同一顆按鈕抽出得獎者</p>
@@ -1007,7 +1225,7 @@
 
       <aside class="card" aria-label="得獎名單牆">
         <div class="wall-head">
-          <h2>🏅 得獎名單牆</h2>
+          <h2><svg class="trophy-icon" aria-hidden="true"><use href="#icon-trophy"/></svg>得獎名單牆</h2>
           <span class="badge">即時更新</span>
         </div>
         <div class="wall-actions">
@@ -1022,7 +1240,7 @@
     <section class="card regions-card" aria-label="各區剩餘可抽人數統計">
       <div class="regions-head">
         <h2>📊 各區剩餘可抽人數統計</h2>
-        <span class="badge" id="regionsBadge">涵蓋 8 大區域・依各區參加人數比例平衡分配獎項</span>
+        <span class="badge" id="regionsBadge">涵蓋 8 大區域・依各區參賽人數比例平衡分配獎項</span>
       </div>
       <div class="regions-grid" id="regionsGrid"></div>
     </section>
@@ -1030,12 +1248,12 @@
 
   <!-- ===== 名單管理 ===== -->
   <div class="view" id="view-people">
-    <div class="alert-box" id="demoAlert">⚠️ 目前使用的是範例名單（示範夥伴01～24，測試用），只是讓你先試抽。正式活動前，請用右邊「覆蓋現有名單」貼上真正的參加者名單，或先清空全部名單。</div>
+    <div class="alert-box" id="demoAlert">⚠️ 目前使用的是範例名單（示範夥伴01～24，測試用），只是讓你先試抽。正式活動前，請用右邊「覆蓋現有名單」貼上真正的參賽者名單，或先清空全部名單。</div>
     <div class="people-grid">
-      <section class="mini-card" aria-label="新增單筆參加者">
-        <h3>＋ 新增單筆參加者</h3>
+      <section class="mini-card" aria-label="新增單筆參賽者">
+        <h3>＋ 新增單筆參賽者</h3>
         <div class="form-grid">
-          <div><label class="f" for="newName">參加者姓名 <span class="req">*</span></label><input type="text" id="newName" placeholder="例如：王大明" autocomplete="off"></div>
+          <div><label class="f" for="newName">參賽者姓名 <span class="req">*</span></label><input type="text" id="newName" placeholder="例如：王大明" autocomplete="off"></div>
           <div><label class="f" for="newRegion">所屬區域 <span class="req">*</span></label><select id="newRegion"></select></div>
           <div><label class="f" for="newCoach">指導教練</label><input type="text" id="newCoach" placeholder="例如：陳教練" autocomplete="off"></div>
         </div>
@@ -1064,9 +1282,9 @@
       </section>
     </div>
 
-    <section class="mini-card" aria-label="目前參加者清單">
+    <section class="mini-card" aria-label="目前參賽者清單">
       <div class="table-head">
-        <h3>👥 目前參加者清單 <span id="peopleCount" style="color:var(--muted);font-size:16px"></span></h3>
+        <h3>👥 目前參賽者清單 <span id="peopleCount" style="color:var(--muted);font-size:16px"></span></h3>
         <input type="text" id="peopleSearch" placeholder="搜尋姓名、區域或指導教練" autocomplete="off">
       </div>
       <div class="ptable-wrap" id="peopleList"></div>
@@ -1077,27 +1295,27 @@
   <!-- ===== 設定 ===== -->
   <div class="view" id="view-settings">
     <div class="settings-stack">
-      <section class="mini-card" aria-label="發泡錠獎項名稱與獎品說明設定">
+      <section class="mini-card" aria-label="特別獎名稱與獎金額設定">
         <div class="settings-head">
-          <h3>⚙️ 發泡錠獎項名稱與獎品說明設定</h3>
-          <span class="badge" id="addPrizeHint">新增獎項將排在最後面（依序最後抽出）</span>
+          <h3>⚙️ 特別獎名稱與獎金額設定</h3>
+          <span class="badge" id="addPrizeHint">新增獎項將排在最前面（最先抽出）</span>
         </div>
         <div class="add-prize-row">
           <select id="newPrizeIcon" aria-label="獎項圖示">
-            <option value="🎁">🎁</option><option value="⚡">⚡</option><option value="🏆">🏆</option><option value="🏅">🏅</option>
+            <option value="🎁">🎁</option><option value="🏆">🏆</option><option value="🏅">🏅</option>
             <option value="🥇">🥇</option><option value="🥈">🥈</option><option value="🥉">🥉</option><option value="⭐">⭐</option>
           </select>
-          <input type="text" id="newPrizeName" placeholder="新獎項名稱，例如：第 6 盒發泡錠" autocomplete="off">
-          <input type="text" id="newPrizeDesc" value="Liftoff 發泡錠 1 盒" aria-label="新獎項獎品說明">
+          <input type="text" id="newPrizeName" placeholder="新獎項名稱，例如：加碼特別獎" autocomplete="off">
+          <input type="number" id="newPrizeAmount" value="1000" min="0" step="100" aria-label="新獎項獎金">
           <button class="btn green" id="addPrizeBtn" type="button">＋ 新增獎項</button>
         </div>
         <div class="prize-cards" id="prizeSettings"></div>
         <div class="btn-row" style="justify-content:flex-start">
           <button class="btn gold" id="saveSettingsBtn" type="button" style="flex:0 1 240px">💾 儲存設定</button>
-          <button class="btn" id="restorePrizesBtn" type="button" style="flex:0 1 240px">🔄 恢復預設 5 盒</button>
+          <button class="btn" id="restorePrizesBtn" type="button" style="flex:0 1 240px">🔄 恢復預設 5 獎</button>
         </div>
-        <div class="total-line" id="poolTotal">本場總獎品數：5 盒發泡錠</div>
-        <p class="hint">獎項依卡片由左到右的順序抽出（預設由第 1 盒抽到第 5 盒）。修改名稱或獎品說明後請按「儲存設定」，主舞台與得獎名單牆會同步更新；新增或刪除獎項後，本場總獎品數會自動更新。</p>
+        <div class="total-line" id="poolTotal">特別獎總獎金池：$0</div>
+        <p class="hint">獎項依卡片由左到右的順序抽出（預設先抽第五特別獎，最後抽第一特別獎）。修改名稱或獎金後請按「儲存設定」，主舞台與得獎名單牆會同步更新。</p>
       </section>
 
       <section class="mini-card" aria-label="區域管理">
@@ -1111,9 +1329,9 @@
           <button class="btn" id="restoreRegionsBtn" type="button">🔄 恢復預設 8 區</button>
         </div>
         <div class="region-chips" id="regionSettings"></div>
-        <p class="hint">按小籤上的 × 可刪除區域；該區仍有參加者時會阻止刪除，請先把該區夥伴移到其他區域或刪除名單後再刪。</p>
+        <p class="hint">按小籤上的 × 可刪除區域；該區仍有參賽者時會阻止刪除，請先把該區夥伴移到其他區域或刪除名單後再刪。</p>
         <div class="backup-row">
-          <button class="btn" id="factoryResetBtn" type="button" style="border-color:rgba(230,57,70,.6);color:#ff8b96">⚠️ 恢復出廠設定（回到範例名單與預設 5 盒）</button>
+          <button class="btn" id="factoryResetBtn" type="button" style="border-color:rgba(230,57,70,.6);color:#ff8b96">⚠️ 恢復出廠設定（回到範例名單與預設獎金）</button>
         </div>
       </section>
     </div>
@@ -1137,13 +1355,12 @@
 <script>
 (function(){
 "use strict";
-var STORAGE_KEY = "pone-liftoff-lottery-v1";
+var STORAGE_KEY = "pone-weight-challenge-lottery-v1";
 var DEFAULT_REGIONS = ["台北區","桃園區","樹林區","台中海線","彰化區","彰化二區","台南區","高雄區"];
 var DEMO_DISTRIBUTION = [["台北區",4],["桃園區",3],["樹林區",3],["台中海線",3],["彰化區",4],["彰化二區",2],["台南區",2],["高雄區",3]];
 
 function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
-function prizeDesc(p){ return (p&&p.desc)?String(p.desc):"Liftoff 發泡錠 1 盒"; }
-function prizeTabSub(p){ var d=prizeDesc(p); var short=d.replace(/Liftoff\s*發泡錠\s*/i,"").trim(); return short||d; }
+function money(n){ return "$" + Number(n||0).toLocaleString("zh-TW"); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 function demoParticipants(){
@@ -1157,9 +1374,13 @@ function demoParticipants(){
   return list;
 }
 function defaultPrizes(){
-  return [1,2,3,4,5].map(function(n){
-    return {id:uid()+"box"+n, name:"第 "+n+" 盒發泡錠", desc:"Liftoff 發泡錠 1 盒", icon:"🎁"};
-  });
+  return [
+    {id:uid()+"p5", name:"第五特別獎", amount:1600, icon:"🏅"},
+    {id:uid()+"p4", name:"第四特別獎", amount:2300, icon:"🏅"},
+    {id:uid()+"p3", name:"第三特別獎", amount:3100, icon:"🥉"},
+    {id:uid()+"p2", name:"第二特別獎", amount:4200, icon:"🥈"},
+    {id:uid()+"p1", name:"第一特別獎", amount:5600, icon:"🥇"}
+  ];
 }
 function normalizeState(s){
   s.winners=s.winners||{};
@@ -1190,9 +1411,8 @@ function normalizeState(s){
     }
     seenIds[pr.id]=true;
     pr.name=String(pr.name==null?"":pr.name);
-    pr.desc=(typeof pr.desc==="string"&&pr.desc.trim())?pr.desc:"Liftoff 發泡錠 1 盒";
-    delete pr.amount;
-    if(["🎁","⚡","🏆","🏅","🥇","🥈","🥉","⭐"].indexOf(pr.icon)<0) pr.icon="🎁";
+    pr.amount=Math.max(0,Number(pr.amount)||0);
+    if(["🎁","🏆","🏅","🥇","🥈","🥉","⭐"].indexOf(pr.icon)<0) pr.icon="";
   });
   s.regions=s.regions.map(function(r){return String(r);});
   var remappedWinners={};
@@ -1265,12 +1485,15 @@ function nextUndrawnPrize(){
   }
   return state.prizes.filter(function(x){return !state.winners[x.id];})[0] || null;
 }
-var PRIZE_ICONS=["🎁","⚡","🏆","🏅","🥇","🥈","🥉","⭐"];
+var PRIZE_ICONS=["🎁","🏆","🏅","🥇","🥈","🥉","⭐"];
 function prizeIcon(p){
   return (p&&PRIZE_ICONS.indexOf(p.icon)>=0) ? p.icon : medalFor(p?p.name:"");
 }
 function medalFor(name){
-  return "🎁";
+  if(name.indexOf("第一")>=0) return "🥇";
+  if(name.indexOf("第二")>=0) return "🥈";
+  if(name.indexOf("第三")>=0) return "🥉";
+  return "🏅";
 }
 /* Winner region/coach, falling back to the participant record for older saved data. */
 function winnerMeta(w){
@@ -1711,7 +1934,7 @@ function confetti(){
   var canvas=document.getElementById("confetti");
   var ctx=canvas.getContext("2d");
   canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-  var colors=["#f5c542","#ffe08a","#f59e0b","#ffffff","#34d399"];
+  var colors=["#f5c542","#ffe08a","#12b981","#ffffff","#34d399"];
   var parts=[];
   for(var i=0;i<180;i++){
     parts.push({
@@ -1831,7 +2054,15 @@ function setDrumItems(items, centerIndex, winnerIndex){
     return (idx>=0&&idx<items.length)?items[idx]:null;
   },winnerIndex);
 }
+/* The drum viewport flexes with the screen height; keep the row height
+   (--item-h, also the gold window height) matched to it. */
+function fitDrumItemHeight(){
+  var vp=document.getElementById("drumViewport");
+  if(!vp||vp.clientHeight<40) return;
+  document.documentElement.style.setProperty("--item-h",(vp.clientHeight/2.6).toFixed(1)+"px");
+}
 function renderDrumIdle(){
+  fitDrumItemHeight();
   var pool=eligible();
   var prize=currentPrize();
   var hint=document.getElementById("drumHint");
@@ -1843,7 +2074,7 @@ function renderDrumIdle(){
     var bottom=others.length?others[Math.floor(Math.random()*others.length)]:{name:""};
     setDrumItems([top,{name:winRecord.name,region:winRecord.region,coach:winRecord.coach},bottom],1,1);
     hint.textContent=prize.name+" 得主揭曉";
-    banner.textContent="🎉 恭喜 "+winRecord.region+" 的 "+winRecord.name+(winRecord.coach?"（指導教練："+winRecord.coach+"）":"")+" 獲得 "+prize.name+"（"+prizeDesc(prize)+"）！";
+    banner.textContent="🎉 恭喜 "+winRecord.region+" 的 "+winRecord.name+(winRecord.coach?"（指導教練："+winRecord.coach+"）":"")+" 獲得 "+prize.name+" "+money(prize.amount)+"！";
     return;
   }
   banner.textContent="";
@@ -1855,8 +2086,8 @@ function renderDrumIdle(){
   if(pool.length===0){
     setDrumItems([{name:""},{name:"尚無可抽名單"},{name:""}],1,-1);
     hint.textContent=state.participants.length===0
-      ? "請先到「參加者名單管理」加入名單"
-      : "目前沒有可抽的參加者（可能已全部中獎或被排除）";
+      ? "請先到「參賽者名單管理」加入名單"
+      : "目前沒有可抽的參賽者（可能已全部中獎或被排除）";
     return;
   }
   var shuffled=pool.slice().sort(function(){return Math.random()-0.5;});
@@ -1939,7 +2170,7 @@ function startDraw(){
   var pool=eligible();
   if(!prize){ toast("所有獎項都已經抽完了 🏆"); return; }
   if(state.winners[prize.id]){ toast("這個獎項已抽出，可按「重抽此獎項」或「下一獎項」"); return; }
-  if(pool.length===0){ toast("目前沒有可抽的參加者，請先加入名單"); return; }
+  if(pool.length===0){ toast("目前沒有可抽的參賽者，請先加入名單"); return; }
   stopPreview();
   ensureAudio();
   startSound();
@@ -2072,8 +2303,9 @@ function finishDraw(prize,winner){
   state.currentPrizeId=prize.id;
   save();
   drumMode="won";
-  lastWin={prize:{name:prize.name,desc:prizeDesc(prize)},winner:record};
-  var grand=state.prizes.indexOf(prize)===state.prizes.length-1; /* last box: grandest fanfare */
+  lastWin={prize:{name:prize.name,amount:prize.amount},winner:record};
+  var maxAmount=state.prizes.reduce(function(m,p){return Math.max(m,Number(p.amount)||0);},0);
+  var grand=Number(prize.amount)>=maxAmount||state.prizes.indexOf(prize)===state.prizes.length-1;
   lockSound();
   fanfare(grand,0.18);
   confetti();
@@ -2086,14 +2318,13 @@ function renderStats(){
   var drawn=Object.keys(state.winners).filter(function(k){
     return state.prizes.some(function(p){return p.id===k;});
   }).length;
-  var totalBoxes=state.prizes.length;
+  var poolMoney=state.prizes.reduce(function(s,p){return s+Number(p.amount||0);},0);
   var effective=state.participants.filter(function(p){return !p.excluded;}).length;
   document.getElementById("statPeople").innerHTML=pool+' <small>/ '+effective+' 人</small>';
   document.getElementById("statProgress").innerHTML=drawn+' <small>/ '+state.prizes.length+' 個獎項</small>';
-  document.getElementById("statPool").textContent=totalBoxes+" 盒發泡錠";
+  document.getElementById("statPool").textContent=money(poolMoney);
   document.getElementById("statWinners").innerHTML=drawn+' <small>位已中獎</small>';
-  document.getElementById("poolTotal").textContent="本場總獎品數："+totalBoxes+" 盒發泡錠";
-  var sub=document.getElementById("subtitleBoxes"); if(sub) sub.textContent="每場 "+totalBoxes+" 盒發泡錠";
+  document.getElementById("poolTotal").textContent="特別獎總獎金池："+money(poolMoney);
 }
 function renderStageHead(){
   var prize=currentPrize();
@@ -2112,7 +2343,7 @@ function renderStageHead(){
     return;
   }
   nameEl.textContent=prizeIcon(prize)+" "+prize.name;
-  amtEl.textContent="獎品："+prizeDesc(prize);
+  amtEl.textContent="獎金 "+money(prize.amount);
   var won=!!state.winners[prize.id];
   if(rolling){
     badge.classList.remove("stage-badge-won");
@@ -2159,10 +2390,14 @@ function renderStageHead(){
 }
 function renderPrizeTabs(){
   var prize=currentPrize();
-  document.getElementById("prizeTabs").innerHTML=state.prizes.map(function(p){
+  var tabsEl=document.getElementById("prizeTabs");
+  tabsEl.setAttribute("data-count",String(Math.min(state.prizes.length,10)));
+  tabsEl.style.setProperty("--prize-count",String(Math.max(1,state.prizes.length)));
+  tabsEl.innerHTML=state.prizes.map(function(p){
     var w=state.winners[p.id];
     var cls="prize-tab"+(prize&&p.id===prize.id?" current":"")+(w?" done":"");
-    var sub=w?("✅ 已抽出："+esc(w.name)+(winnerMeta(w).region?"・📍"+esc(winnerMeta(w).region):"")):esc(prizeTabSub(p));
+    var amtHtml='<span class="amt-num">'+money(p.amount)+'</span>';
+    var sub=w?(amtHtml+'<span class="amt-who">✅ 已抽出：'+esc(w.name)+(winnerMeta(w).region?"・📍"+esc(winnerMeta(w).region):"")+'</span>'):amtHtml;
     return '<button type="button" class="'+cls+'" data-prize="'+esc(p.id)+'" '+(rolling?"disabled":"")+'>'+
       esc(p.name)+'<span class="amt">'+sub+'</span></button>';
   }).join("");
@@ -2177,27 +2412,32 @@ function renderPrizeTabs(){
   });
 }
 function renderWall(){
-  var ordered=state.prizes.slice();
-  document.getElementById("winnersWall").innerHTML=ordered.map(function(p){
+  var ordered=state.prizes.slice().reverse();
+  var wallEl=document.getElementById("winnersWall");
+  wallEl.setAttribute("data-count",String(Math.min(state.prizes.length,10)));
+  var wallAside=wallEl.closest("aside");
+  if(wallAside) wallAside.setAttribute("data-count",String(Math.min(state.prizes.length,10)));
+  wallEl.innerHTML=ordered.map(function(p){
     var w=state.winners[p.id];
     var right=w
       ? '<div class="who"><span class="wname">'+esc(w.name)+'</span>'+(winnerMetaText(w)?'<span class="wregion">'+esc(winnerMetaText(w))+'</span>':"")+'</div>'
       : '<div class="pending">尚未抽出</div>';
     return '<div class="winner-row'+(w?" filled":"")+'"><div>'+
       '<div class="pname">'+prizeIcon(p)+' '+esc(p.name)+'</div>'+
-      '<div class="pamt">'+esc(prizeDesc(p))+'</div></div>'+right+'</div>';
+      '<div class="pamt">獎金 <span class="amt-num">'+money(p.amount)+'</span></div></div>'+right+'</div>';
   }).join("");
 }
 function renderRegions(){
   var won=winnerPids();
-  document.getElementById("regionsBadge").textContent="涵蓋 "+state.regions.length+" 大區域・依各區參加人數比例平衡分配獎項";
+  document.getElementById("regionsBadge").textContent="涵蓋 "+state.regions.length+" 大區域・依各區參賽人數比例平衡分配獎項";
+  document.getElementById("regionsGrid").style.setProperty("--region-count",String(Math.max(1,state.regions.length)));
   document.getElementById("regionsGrid").innerHTML=state.regions.map(function(r){
     var total=state.participants.filter(function(p){return p.region===r;}).length;
     var remain=state.participants.filter(function(p){return p.region===r&&!won[p.id]&&!p.excluded;}).length;
     var wonCount=state.participants.filter(function(p){return p.region===r&&won[p.id];}).length;
     var excludedCount=state.participants.filter(function(p){return p.region===r&&p.excluded&&!won[p.id];}).length;
     var status,statusCls;
-    if(total===0){ status="尚無參加者"; statusCls="empty"; }
+    if(total===0){ status="尚無參賽者"; statusCls="empty"; }
     else if(wonCount>0){ status="已中獎 "+wonCount+" 位"; statusCls="won"; }
     else if(excludedCount>0){ status="已排除 "+excludedCount+" 位"; statusCls="empty"; }
     else{ status="尚無中獎"; statusCls=""; }
@@ -2235,11 +2475,11 @@ function renderPeople(){
   });
   var box=document.getElementById("peopleList");
   if(state.participants.length===0){
-    box.innerHTML='<div class="empty-state">目前沒有參加者。<br>在上方新增單筆、批次貼上名單，或載入範例名單（測試用）先試抽。</div>';
+    box.innerHTML='<div class="empty-state">目前沒有參賽者。<br>在上方新增單筆、批次貼上名單，或載入範例名單（測試用）先試抽。</div>';
     return;
   }
   if(list.length===0){
-    box.innerHTML='<div class="empty-state">找不到符合「'+esc(q)+'」的參加者。</div>';
+    box.innerHTML='<div class="empty-state">找不到符合「'+esc(q)+'」的參賽者。</div>';
     return;
   }
   var rows=list.map(function(p){
@@ -2247,7 +2487,7 @@ function renderPeople(){
     var wonName=wonPrizeByPid[p.id];
     if(editingId===p.id){
       return '<tr><td>'+idx+'</td>'+
-        '<td><input type="text" id="editName" value="'+esc(p.name)+'" aria-label="參加者姓名"></td>'+
+        '<td><input type="text" id="editName" value="'+esc(p.name)+'" aria-label="參賽者姓名"></td>'+
         '<td><select id="editRegion" aria-label="所屬區域">'+regionOptions(p.region)+'</select></td>'+
         '<td><input type="text" id="editCoach" value="'+esc(p.coach||"")+'" aria-label="指導教練"></td>'+
         '<td>'+(wonName?'<span class="status-pill won">已中獎</span>':(p.excluded?'<span class="status-pill excluded">已排除</span>':'<span class="status-pill ok">可抽獎</span>'))+'</td>'+
@@ -2269,7 +2509,7 @@ function renderPeople(){
       '<button type="button" class="icon-btn" data-edit="'+esc(p.id)+'">編輯</button>'+
       '<button type="button" class="icon-btn del-solid" data-del="'+esc(p.id)+'" '+(wonName?'disabled title="已中獎者不能刪除，請先重抽該獎項"':"")+'>刪除</button></div></td></tr>';
   }).join("");
-  box.innerHTML='<table class="ptable"><thead><tr><th>序號</th><th>參加者姓名</th><th>所屬區域</th><th>指導教練</th><th>抽獎狀態</th><th style="text-align:right">操作</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  box.innerHTML='<table class="ptable"><thead><tr><th>序號</th><th>參賽者姓名</th><th>所屬區域</th><th>指導教練</th><th>抽獎狀態</th><th style="text-align:right">操作</th></tr></thead><tbody>'+rows+'</tbody></table>';
 
   Array.prototype.forEach.call(box.querySelectorAll("[data-edit]"),function(el){
     el.addEventListener("click",function(){ editingId=el.getAttribute("data-edit"); renderPeople();
@@ -2294,7 +2534,7 @@ function renderPeople(){
           }
         });
       }
-      editingId=null; save(); renderAll(); toast("已更新參加者資料");
+      editingId=null; save(); renderAll(); toast("已更新參賽者資料");
     });
   });
   Array.prototype.forEach.call(box.querySelectorAll("[data-toggle-exclude]"),function(el){
@@ -2312,7 +2552,7 @@ function renderPeople(){
       var id=el.getAttribute("data-del");
       var person=state.participants.filter(function(x){return x.id===id;})[0];
       if(!person) return;
-      confirmModal("刪除參加者","確定要刪除「"+person.name+"」（"+person.region+"）嗎？","刪除",function(){
+      confirmModal("刪除參賽者","確定要刪除「"+person.name+"」（"+person.region+"）嗎？","刪除",function(){
         state.participants=state.participants.filter(function(x){return x.id!==id;});
         save(); renderAll(); toast("已刪除 "+person.name);
       });
@@ -2321,17 +2561,17 @@ function renderPeople(){
 }
 
 function renderSettings(){
-  var lastP=state.prizes[state.prizes.length-1];
-  document.getElementById("addPrizeHint").textContent=lastP
-    ? "新增獎項將排在「"+lastP.name+"」後面（依序最後抽出）"
-    : "新增獎項將依序抽出";
+  var first=state.prizes[0];
+  document.getElementById("addPrizeHint").textContent=first
+    ? "新增獎項將排在「"+first.name+"」前面（最先抽出）"
+    : "新增獎項將最先抽出";
   var drafts={};
   Array.prototype.forEach.call(document.querySelectorAll("[data-prize-name]"),function(el){
     drafts[el.getAttribute("data-prize-name")]={name:el.value};
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-prize-desc]"),function(el){
-    var d=drafts[el.getAttribute("data-prize-desc")]||(drafts[el.getAttribute("data-prize-desc")]={});
-    d.desc=el.value;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-prize-amt]"),function(el){
+    var d=drafts[el.getAttribute("data-prize-amt")]||(drafts[el.getAttribute("data-prize-amt")]={});
+    d.amount=el.value;
   });
   document.getElementById("prizeSettings").innerHTML=state.prizes.map(function(p,i){
     var draft=drafts[p.id]||{};
@@ -2340,8 +2580,8 @@ function renderSettings(){
       '<div class="prize-card-top"><span class="ord">'+prizeIcon(p)+' 獎項 '+(i+1)+' 名稱</span>'+
       '<button type="button" class="icon-btn del" data-prize-del="'+esc(p.id)+'" '+(state.prizes.length<=1?"disabled":"")+'>🗑 刪除</button></div>'+
       '<input type="text" value="'+esc(draft.name!=null?draft.name:p.name)+'" data-prize-name="'+esc(p.id)+'" aria-label="獎項名稱">'+
-      '<label class="f">獎品說明</label>'+
-      '<input type="text" value="'+esc(draft.desc!=null?draft.desc:prizeDesc(p))+'" data-prize-desc="'+esc(p.id)+'" aria-label="獎品說明">'+
+      '<label class="f">獎金額（NT$）</label>'+
+      '<input type="number" min="0" step="100" value="'+esc(draft.amount!=null?draft.amount:Number(p.amount||0))+'" data-prize-amt="'+esc(p.id)+'" aria-label="獎金額">'+
       (w?'<div class="prize-winner-tag">✅ 已抽出：'+esc(w.name)+(winnerMetaText(w)?'・<span class="pw-region">'+esc(winnerMetaText(w))+'</span>':"")+'</div>':"")+
       '</div>';
   }).join("");
@@ -2372,7 +2612,7 @@ function renderSettings(){
       if(state.regions.length<=1){ toast("至少要保留一個區域"); return; }
       var count=state.participants.filter(function(p){return p.region===name;}).length;
       if(count>0){
-        confirmModal("無法刪除區域","「"+name+"」目前還有 "+count+" 位參加者，不能直接刪除。請先在名單管理把該區夥伴改到其他區域（或刪除名單），再回來刪除這個區域。","知道了",function(){});
+        confirmModal("無法刪除區域","「"+name+"」目前還有 "+count+" 位參賽者，不能直接刪除。請先在名單管理把該區夥伴改到其他區域（或刪除名單），再回來刪除這個區域。","知道了",function(){});
         return;
       }
       confirmModal("刪除區域","確定要刪除「"+name+"」嗎？","刪除",function(){
@@ -2409,6 +2649,8 @@ function renderAll(){
 /* ---------- view switching ---------- */
 function switchView(name){
   if(rolling){ toast("滾動抽獎中，先抽完這個獎項再切換頁面"); return; }
+  /* Only the stage is locked to one screen; management/settings scroll. */
+  document.body.classList.toggle("stage-active",name==="stage");
   ["stage","people","settings"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("show",v===name);
   });
@@ -2440,7 +2682,7 @@ volumeSliderEl.addEventListener("change",function(){
   if(state.soundOn&&audioVolume()>0) uiClick();
 });
 /* Browsers only allow audio after a user gesture: create/resume on first tap
-   anywhere, so pressing 開始抽獎 always has sound ready. */
+   anywhere, so pressing 開始滾動 always has sound ready. */
 document.addEventListener("pointerdown",function(){
   if(state.soundOn) ensureAudio();
 });
@@ -2456,8 +2698,20 @@ document.getElementById("fullscreenBtn").addEventListener("click",function(){
 });
 document.addEventListener("fullscreenchange",function(){
   document.getElementById("fullscreenBtn").textContent=document.fullscreenElement?"⛶ 結束全螢幕":"⛶ 全螢幕";
+  fitDrumItemHeight();
   if(!rolling) setTimeout(renderDrumIdle,60);
 });
+/* Drum item height scales with viewport height: re-centre after resize/zoom. */
+var drumResizeTimer=null;
+function onViewportResize(){
+  fitDrumItemHeight();
+  if(rolling) return;
+  clearTimeout(drumResizeTimer);
+  drumResizeTimer=setTimeout(renderDrumIdle,120);
+}
+window.addEventListener("resize",onViewportResize);
+window.addEventListener("orientationchange",onViewportResize);
+if(window.visualViewport) window.visualViewport.addEventListener("resize",onViewportResize);
 document.getElementById("drawBtn").addEventListener("click",onDrawButton);
 document.addEventListener("keydown",function(e){
   if(e.code!=="Space"&&e.key!==" ") return;
@@ -2490,14 +2744,15 @@ function csvCell(v){
   return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
 }
 document.getElementById("exportCsvBtn").addEventListener("click",function(){
-  var rows=[["獎項","獎品","得獎者","區域","指導教練","抽出時間"]];
-  state.prizes.forEach(function(p){
+  if(rolling) return;
+  var rows=[["獎項","獎金","得獎者","區域","指導教練","抽出時間"]];
+  state.prizes.slice().reverse().forEach(function(p){
     var w=state.winners[p.id];
-    rows.push([p.name,prizeDesc(p),w?w.name:"尚未抽出",w?winnerMeta(w).region:"",w?winnerMeta(w).coach:"",w?new Date(w.at).toLocaleString("zh-TW"):""]);
+    rows.push([p.name,p.amount,w?w.name:"尚未抽出",w?winnerMeta(w).region:"",w?winnerMeta(w).coach:"",w?new Date(w.at).toLocaleString("zh-TW"):""]);
   });
   var csv="﻿"+rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n");
   uiClick();
-  download("Liftoff發泡錠-得獎名單.csv",csv,"text/csv;charset=utf-8");
+  download("體重管理挑戰賽-得獎名單.csv",csv,"text/csv;charset=utf-8");
   toast("得獎名單 CSV 已匯出 📥");
 });
 function copyText(text,okMsg){
@@ -2514,10 +2769,11 @@ function copyText(text,okMsg){
   }else fallback();
 }
 document.getElementById("copyWinnersBtn").addEventListener("click",function(){
-  var lines=["⚡ P-ONE 總部加碼 Liftoff 發泡錠得獎名單"];
-  state.prizes.forEach(function(p){
+  if(rolling) return;
+  var lines=["🏆 P-ONE 團隊 體重管理挑戰賽 現金特別獎得獎名單"];
+  state.prizes.slice().reverse().forEach(function(p){
     var w=state.winners[p.id];
-    lines.push(prizeIcon(p)+" "+p.name+"（"+prizeDesc(p)+"）："+(w?(w.name+(winnerMetaText(w)?"（"+winnerMetaText(w)+"）":"")):"尚未抽出"));
+    lines.push(prizeIcon(p)+" "+p.name+"（獎金 "+money(p.amount)+"）："+(w?(w.name+(winnerMetaText(w)?"（"+winnerMetaText(w)+"）":"")):"尚未抽出"));
   });
   uiClick();
   copyText(lines.join("\n"),"得獎名單已複製 📋");
@@ -2526,7 +2782,7 @@ function resetAllDraw(){
   if(rolling) return;
   if(Object.keys(state.winners).length===0){ uiBack(); toast("目前還沒有抽出任何獎項"); return; }
   uiClick();
-  confirmModal("全部重新抽獎","確定要清除全部得獎結果、所有人恢復可抽資格，並回到第一個獎項重新抽嗎？參加者名單與獎項設定會保留。","全部重新抽獎",function(){
+  confirmModal("全部重新抽獎","確定要清除全部得獎結果、所有人恢復可抽資格，並回到第一個獎項重新抽嗎？參賽者名單與獎項設定會保留。","全部重新抽獎",function(){
     state.winners={};
     state.currentPrizeId=state.prizes.length?state.prizes[0].id:null;
     drumMode="idle"; lastWin=null;
@@ -2557,7 +2813,7 @@ document.getElementById("nextPrizeBtn").addEventListener("click",function(){
   state.currentPrizeId=next.id;
   drumMode="idle"; lastWin=null;
   save(); renderAll();
-  toast("下一個獎項："+next.name+"（"+prizeDesc(next)+"）");
+  toast("下一個獎項："+next.name+"（獎金 "+money(next.amount)+"）");
 });
 
 /* ---------- people actions ---------- */
@@ -2565,7 +2821,7 @@ document.getElementById("addPersonBtn").addEventListener("click",function(){
   var name=document.getElementById("newName").value.trim();
   var region=document.getElementById("newRegion").value||state.regions[0];
   var coach=document.getElementById("newCoach").value.trim();
-  if(!name){ toast("請先輸入參加者姓名"); document.getElementById("newName").focus(); return; }
+  if(!name){ toast("請先輸入參賽者姓名"); document.getElementById("newName").focus(); return; }
   if(!region){ toast("請先選擇所屬區域"); return; }
   state.participants.push({id:uid(),name:name,region:region,coach:coach,excluded:false});
   state.isDemo=false;
@@ -2624,10 +2880,10 @@ function doImport(overwrite){
     state.isDemo=false;
     document.getElementById("importText").value="";
     save(); renderAll();
-    toast((overwrite?"已覆蓋名單，共 ":"已追加 ")+parsed.people.length+" 位參加者"+(parsed.newRegions.length?"，並新增區域："+parsed.newRegions.join("、"):""));
+    toast((overwrite?"已覆蓋名單，共 ":"已追加 ")+parsed.people.length+" 位參賽者"+(parsed.newRegions.length?"，並新增區域："+parsed.newRegions.join("、"):""));
   }
   if(overwrite){
-    confirmModal("覆蓋現有名單","確定要用貼上的 "+parsed.people.length+" 位參加者覆蓋目前 "+state.participants.length+" 位名單嗎？現有得獎紀錄也會一併清除。","覆蓋名單",apply);
+    confirmModal("覆蓋現有名單","確定要用貼上的 "+parsed.people.length+" 位參賽者覆蓋目前 "+state.participants.length+" 位名單嗎？現有得獎紀錄也會一併清除。","覆蓋名單",apply);
   }else apply();
 }
 document.getElementById("appendImportBtn").addEventListener("click",function(){ doImport(false); });
@@ -2635,7 +2891,7 @@ document.getElementById("overwriteImportBtn").addEventListener("click",function(
 document.getElementById("peopleSearch").addEventListener("input",renderPeople);
 document.getElementById("clearPeopleBtn").addEventListener("click",function(){
   if(state.participants.length===0){ toast("名單已經是空的"); return; }
-  confirmModal("清空全部名單","確定要清空全部 "+state.participants.length+" 位參加者嗎？得獎紀錄也會一併清除。","清空全部名單",function(){
+  confirmModal("清空全部名單","確定要清空全部 "+state.participants.length+" 位參賽者嗎？得獎紀錄也會一併清除。","清空全部名單",function(){
     state.participants=[]; state.winners={}; state.currentPrizeId=null; state.isDemo=false;
     drumMode="idle"; lastWin=null;
     save(); renderAll(); toast("全部名單已清空，可以貼上正式名單了");
@@ -2650,7 +2906,7 @@ document.getElementById("loadDemoBtn").addEventListener("click",function(){
 });
 document.getElementById("backupBtn").addEventListener("click",function(){
   uiClick();
-  download("Liftoff發泡錠-抽獎備份.json",JSON.stringify(state,null,2),"application/json;charset=utf-8");
+  download("體重管理挑戰賽-抽獎備份.json",JSON.stringify(state,null,2),"application/json;charset=utf-8");
   toast("完整備份已匯出 💾");
 });
 document.getElementById("restoreBtn").addEventListener("click",function(){
@@ -2678,54 +2934,55 @@ document.getElementById("restoreFile").addEventListener("change",function(e){
 /* ---------- settings actions ---------- */
 document.getElementById("addPrizeBtn").addEventListener("click",function(){
   var name=document.getElementById("newPrizeName").value.trim();
-  var desc=document.getElementById("newPrizeDesc").value.trim()||"Liftoff 發泡錠 1 盒";
+  var amount=Math.max(0,Number(document.getElementById("newPrizeAmount").value)||0);
   var icon=document.getElementById("newPrizeIcon").value||"🎁";
   if(!name){ toast("請先輸入新獎項名稱"); document.getElementById("newPrizeName").focus(); return; }
-  var prize={id:uid(),name:name,desc:desc,icon:icon};
-  var hadUndrawn=state.prizes.some(function(p){return !state.winners[p.id];});
-  state.prizes.push(prize);
-  if(!hadUndrawn||!state.currentPrizeId){ state.currentPrizeId=prize.id; drumMode="idle"; lastWin=null; }
+  var prize={id:uid(),name:name,amount:amount,icon:icon};
+  state.prizes.unshift(prize);
+  state.currentPrizeId=prize.id;
+  drumMode="idle"; lastWin=null;
   document.getElementById("newPrizeName").value="";
-  document.getElementById("newPrizeDesc").value="Liftoff 發泡錠 1 盒";
+  document.getElementById("newPrizeAmount").value="1000";
   uiConfirm();
   save(); renderAll();
-  toast("已新增獎項「"+name+"」，將排在最後依序抽出 🎁");
+  toast("已新增獎項「"+name+"」，將最先抽出 🎁");
 });
 document.getElementById("saveSettingsBtn").addEventListener("click",function(){
   var ok=true;
   state.prizes.forEach(function(p){
     var nameEl=document.querySelector('[data-prize-name="'+esc(p.id)+'"]');
-    var descEl=document.querySelector('[data-prize-desc="'+esc(p.id)+'"]');
+    var amtEl=document.querySelector('[data-prize-amt="'+esc(p.id)+'"]');
     if(nameEl){
       var v=nameEl.value.trim();
       if(!v){ ok=false; }
       else p.name=v;
     }
-    if(descEl) p.desc=descEl.value.trim()||"Liftoff 發泡錠 1 盒";
+    if(amtEl) p.amount=Math.max(0,Number(amtEl.value)||0);
   });
   if(!ok){ uiBack(); toast("獎項名稱不能空白，請檢查後再儲存"); renderSettings(); return; }
   uiConfirm();
   save(); renderAll();
-  toast("設定已儲存，本場總獎品數 "+state.prizes.length+" 盒發泡錠 ✅");
+  var total=state.prizes.reduce(function(sum,p){return sum+Number(p.amount||0);},0);
+  toast("設定已儲存，特別獎總獎金池 "+money(total)+" ✅");
 });
 document.getElementById("restorePrizesBtn").addEventListener("click",function(){
   var extra=Object.keys(state.winners).length?"目前的得獎紀錄會一併清除，所有人恢復可抽資格。":"";
-  confirmModal("恢復預設 5 盒","確定要恢復預設五盒發泡錠嗎？（第 1 盒到第 5 盒，每盒 Liftoff 發泡錠 1 盒，依序抽出）"+extra,"恢復預設 5 盒",function(){
+  confirmModal("恢復預設 5 獎","確定要恢復預設五個特別獎嗎？（第五 $1,600、第四 $2,300、第三 $3,100、第二 $4,200、第一 $5,600，總獎金池 $16,800）"+extra,"恢復預設 5 獎",function(){
     state.prizes=defaultPrizes();
     state.winners={};
     state.currentPrizeId=state.prizes[0].id;
     drumMode="idle"; lastWin=null;
-    save(); renderAll(); toast("已恢復預設 5 盒發泡錠");
+    save(); renderAll(); toast("已恢復預設 5 獎，總獎金池 $16,800");
   });
 });
 document.getElementById("restoreRegionsBtn").addEventListener("click",function(){
-  confirmModal("恢復預設 8 區","確定要恢復預設 8 區嗎？（台北區、桃園區、樹林區、台中海線、彰化區、彰化二區、台南區、高雄區）若自訂區域仍有參加者，該區域會保留，不會讓名單消失。","恢復預設 8 區",function(){
+  confirmModal("恢復預設 8 區","確定要恢復預設 8 區嗎？（台北區、桃園區、樹林區、台中海線、彰化區、彰化二區、台南區、高雄區）若自訂區域仍有參賽者，該區域會保留，不會讓名單消失。","恢復預設 8 區",function(){
     var occupied=state.regions.filter(function(r){
       return DEFAULT_REGIONS.indexOf(r)<0 && state.participants.some(function(p){return p.region===r;});
     });
     state.regions=DEFAULT_REGIONS.slice().concat(occupied);
     save(); renderAll();
-    toast(occupied.length?("已恢復預設 8 區，並保留仍有參加者的："+occupied.join("、")):"已恢復預設 8 區");
+    toast(occupied.length?("已恢復預設 8 區，並保留仍有參賽者的："+occupied.join("、")):"已恢復預設 8 區");
   });
 });
 document.getElementById("addRegionBtn").addEventListener("click",function(){
