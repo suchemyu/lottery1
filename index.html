@@ -1154,6 +1154,267 @@
   .title-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .title-form label.f{color:var(--text);font-size:15px}
   @media (max-width:700px){.title-form{grid-template-columns:1fr}}
+
+  /* ---------- Christmas red-and-gold poster theme ----------
+     Deep red gradient stage, gold star/snow sparkle, holly corners,
+     big gold 3D title, white italic subtitle, ivory prize cards with
+     gold ribbon trim, red-gold buttons. Layout/sizing untouched. */
+  :root{
+    --bg:#4a050a; --panel:rgba(122,13,18,.72); --panel2:rgba(74,5,10,.88);
+    --line:rgba(245,197,66,.5); --line-soft:rgba(255,224,138,.28);
+    --gold:#f5c542; --gold2:#ffe08a; --gold-deep:#b57e1e;
+    --text:#fff7e8; --muted:#f3d9b8; --red:#d9232e;
+    --ivory:#fffaf0; --ink:#5c0a0e; --ink-soft:#8a5a12;
+  }
+  body{
+    background:
+      radial-gradient(1300px 560px at 50% -140px, rgba(255,210,63,.28), transparent 62%),
+      radial-gradient(1000px 760px at 92% 112%, rgba(217,35,46,.35), transparent 62%),
+      radial-gradient(900px 700px at 2% 100%, rgba(20,102,60,.20), transparent 60%),
+      linear-gradient(165deg,#8f1016 0%,#6d0a10 42%,#3d0206 100%);
+    background-attachment:fixed;
+  }
+  /* gold stars + snow dots scattered over the red */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;
+    background-image:
+      radial-gradient(circle,rgba(255,224,138,.95) 1.6px,transparent 2.4px),
+      radial-gradient(circle,rgba(255,255,255,.9) 1.3px,transparent 2px),
+      radial-gradient(circle,rgba(245,197,66,.8) 2.2px,transparent 3.2px),
+      radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.7px);
+    background-size:190px 170px,140px 150px,320px 290px,96px 110px;
+    background-position:12px 20px,64px 88px,150px 40px,30px 56px;
+  }
+  .wrap{position:relative;z-index:1}
+  .holly-corner{
+    position:fixed;z-index:0;pointer-events:none;
+    width:clamp(76px,8.5vw,128px);
+    filter:drop-shadow(0 8px 16px rgba(0,0,0,.4));
+  }
+  .holly-corner svg{display:block;width:100%;height:auto}
+  .holly-corner.tl{top:-48px;left:-48px;transform:rotate(-16deg)}
+  .holly-corner.tr{top:-48px;right:-48px;transform:scaleX(-1) rotate(-16deg)}
+  .holly-corner.bl{bottom:-52px;left:-48px;transform:scaleY(-1) rotate(-16deg)}
+  .holly-corner.br{bottom:-52px;right:-48px;transform:scale(-1,-1) rotate(-16deg)}
+  @media (max-width:700px){.holly-corner{width:72px;opacity:.85}}
+
+  /* header: poster title treatment */
+  h1{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-weight:900;font-style:italic;letter-spacing:.02em;padding-right:.22em;
+    background:linear-gradient(180deg,#fffbe8 0%,#ffe9a8 26%,#f5c542 52%,#c8912a 78%,#ffe08a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(122,74,0,.9)) drop-shadow(0 5px 12px rgba(0,0,0,.5));
+  }
+  .rule{background:linear-gradient(90deg,#ffe08a,#f5c542 40%,rgba(245,197,66,.12) 78%,transparent)}
+  .subtitle{color:#ffffff;font-style:italic;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .subtitle2{color:var(--gold2);font-style:italic;font-weight:700}
+
+  /* nav pills on red */
+  .pill,.volume-pill{
+    background:rgba(74,5,10,.55);border:1px solid rgba(255,224,138,.55);color:#fff7e8;
+  }
+  .pill:hover{background:rgba(92,10,14,.75)}
+  .pill.active{
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d99a26);
+    color:#5c0a0e;border-color:#fff3c4;box-shadow:0 4px 18px rgba(245,197,66,.45);
+  }
+  .volume-pill .vol-val{color:var(--gold2)}
+
+  /* stats: ivory poster cards */
+  .stat{
+    position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;box-shadow:0 8px 22px rgba(0,0,0,.32);
+  }
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,#b57e1e,#ffe08a,#b57e1e)}
+  .stat .label{color:var(--ink-soft);font-weight:800}
+  .stat .value{color:#8f1016}
+  .stat .value small{color:var(--ink-soft)}
+  .stat .value.gold{color:#b57e1e;text-shadow:0 1px 0 #fff}
+
+  /* stage / wall / regions panels: deep red, gold double trim */
+  .card,.mini-card,.panel-card{
+    background:linear-gradient(180deg,rgba(143,16,22,.88),rgba(92,10,14,.94));
+    border:2px solid rgba(245,197,66,.65);
+    box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,224,138,.16),0 0 38px rgba(245,197,66,.10);
+  }
+  .card h2,.mini-card h3,.panel-card h2{color:#ffffff;font-style:italic;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .badge{
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 60%,#d99a26);
+    border:1px solid #fff3c4;color:#5c0a0e;font-weight:900;
+    box-shadow:0 3px 12px rgba(245,197,66,.4);
+  }
+  .stage-badge-won{background:linear-gradient(180deg,#fff3c4,#ffd23f);color:#5c0a0e}
+  .prize-name{color:#ffffff;font-style:italic;text-shadow:0 3px 0 rgba(92,10,14,.85),0 6px 18px rgba(0,0,0,.45)}
+  .prize-amount{color:#ffd23f;text-shadow:0 0 20px rgba(255,210,63,.5),0 2px 0 rgba(122,74,0,.8)}
+  .demo-note,.alert-box{
+    background:rgba(255,250,240,.96);border:2px dashed #d9a441;color:#7a0d12;
+  }
+  .demo-note button{color:#c1121f}
+
+  /* drum: ivory prize-card panel, red names, gold centre window */
+  .drum-box{
+    background:linear-gradient(180deg,#fffdf6 0%,#fff6e0 50%,#ffe9bd 100%);
+    border:2px solid #d9a441;
+    box-shadow:inset 0 0 46px rgba(217,164,65,.35),0 10px 30px rgba(0,0,0,.35);
+  }
+  .drum-hint{color:var(--ink-soft);font-weight:800}
+  .drum-viewport{
+    background:linear-gradient(180deg,rgba(143,16,22,.16),transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%,rgba(143,16,22,.16));
+  }
+  .drum-viewport::before{
+    background:linear-gradient(180deg,rgba(255,243,214,.85) 0%,rgba(255,243,214,.28) 24%,transparent 40%,transparent 60%,rgba(255,243,214,.28) 76%,rgba(255,243,214,.85) 100%);
+  }
+  .drum-item{color:#a3161e}
+  .drum-item.center{color:#5c0a0e;text-shadow:0 2px 0 rgba(255,255,255,.8)}
+  .drum-item.winner{color:#c1121f;text-shadow:0 0 26px rgba(245,197,66,.85),0 2px 0 #fff}
+  .drum-item .dmeta{
+    color:#ffffff;border:2px solid #0b4a2a;background:linear-gradient(180deg,#1e9e5a,#14663c);
+    box-shadow:0 4px 14px rgba(20,102,60,.35);
+  }
+  .drum-item.winner .dmeta{
+    color:#5c0a0e;border-color:#b57e1e;background:linear-gradient(180deg,#ffe9a8,#f5c542);
+    box-shadow:0 0 24px rgba(245,197,66,.7);
+  }
+  .drum-window{
+    border-top:3px solid #c1121f;border-bottom:3px solid #c1121f;
+    background:linear-gradient(180deg,rgba(245,197,66,.22),rgba(245,197,66,.08));
+    box-shadow:inset 0 0 30px rgba(245,197,66,.3);
+  }
+  .drum-window::before{border-left-color:#c1121f}
+  .drum-window::after{border-right-color:#c1121f}
+  .win-banner{color:#ffe9a8;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .key-hint{color:#f3d9b8}
+
+  /* draw button: red-gold; extract stage flips to gold */
+  .draw-btn{
+    color:#ffffff;border:2px solid #ffe08a;font-style:italic;
+    background:linear-gradient(180deg,#ff6a55 0%,#d9232e 52%,#a30d18 100%);
+    text-shadow:0 2px 6px rgba(0,0,0,.4);
+    box-shadow:0 10px 32px rgba(217,35,46,.55),0 0 0 3px rgba(245,197,66,.35),inset 0 1px 0 #fff8;
+  }
+  .draw-btn:hover:not(:disabled){box-shadow:0 14px 40px rgba(217,35,46,.65),0 0 0 3px rgba(245,197,66,.5),inset 0 1px 0 #fff8}
+  .draw-btn.extract{
+    color:#5c0a0e;border-color:#fff3c4;text-shadow:none;
+    background:linear-gradient(180deg,#fff3c4 0%,#ffd23f 52%,#d99a26 100%);
+    box-shadow:0 10px 34px rgba(255,210,63,.6),0 0 0 3px rgba(217,35,46,.45),inset 0 1px 0 #fff;
+  }
+  .draw-btn.extract:hover:not(:disabled){box-shadow:0 14px 42px rgba(255,210,63,.75),0 0 0 3px rgba(217,35,46,.55),inset 0 1px 0 #fff}
+
+  /* prize tabs: ivory cards with gold ribbon trim */
+  .prize-tab{
+    position:relative;overflow:hidden;padding-top:13px;
+    background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;color:#7a0d12;font-weight:900;
+    box-shadow:0 6px 16px rgba(0,0,0,.3);
+  }
+  .prize-tab::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;
+    background:linear-gradient(90deg,#b57e1e,#ffe08a,#b57e1e)}
+  .prize-tab .amt{color:var(--ink-soft)}
+  .prize-tab .amt .amt-num{color:#b57e1e;text-shadow:0 1px 0 #fff}
+  .prize-tab.current{
+    border-color:#c1121f;background:linear-gradient(180deg,#ffffff,#ffeec2);color:#8f1016;
+    box-shadow:0 0 0 2px rgba(255,224,138,.7),0 8px 22px rgba(0,0,0,.35),0 0 24px rgba(245,197,66,.45);
+  }
+  .prize-tab.current::before{background:linear-gradient(90deg,#a30d18,#ff5c4d,#a30d18)}
+  .prize-tab.current .amt .amt-num,.prize-tab.done .amt .amt-num{color:#c1121f}
+  .prize-tab.done{opacity:.92}
+  .prize-tab .amt-who{color:#14663c}
+
+  /* winners wall: white-and-gold cards */
+  .winner-row{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  .winner-row::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,#b57e1e,#ffe08a,#b57e1e)}
+  .winner-row .pname{color:#7a0d12}
+  .winner-row .pamt{color:var(--ink-soft)}
+  .winner-row .pamt .amt-num{color:#b57e1e;text-shadow:0 1px 0 #fff}
+  .winner-row .who .wname{color:#8f1016}
+  .winner-row .who .wregion{color:#14663c}
+  .winner-row .pending{color:#b08a5a}
+  .winner-row.filled{
+    border-color:#c1121f;background:linear-gradient(180deg,#ffffff,#ffeec2);
+    box-shadow:0 0 0 2px rgba(255,224,138,.65),0 8px 22px rgba(0,0,0,.32),inset 0 0 22px rgba(245,197,66,.25);
+  }
+  .winner-row.filled::before{background:linear-gradient(90deg,#a30d18,#ff5c4d,#a30d18)}
+  .winner-row.filled .pamt{color:var(--ink-soft)}
+  .winner-row.filled .pamt .amt-num{color:#c1121f;text-shadow:0 1px 0 #fff}
+
+  /* generic buttons */
+  .btn{
+    background:linear-gradient(180deg,#fffdf6,#ffeec2);border:2px solid #d9a441;color:#7a0d12;
+    box-shadow:0 5px 14px rgba(0,0,0,.28);
+  }
+  .btn:hover{background:linear-gradient(180deg,#ffffff,#fff3d6)}
+  .btn.primary,.btn.green{
+    background:linear-gradient(180deg,#25b56a,#14663c);border-color:#ffe08a;color:#ffffff;
+  }
+  .btn.danger,.btn.red-solid{
+    background:linear-gradient(180deg,#ff5c4d,#c1121f);border-color:#ffe08a;color:#ffffff;
+  }
+  .btn.gold{background:linear-gradient(180deg,#ffe9a8,#f5c542);border-color:#fff3c4;color:#5c0a0e}
+  .btn.dark{background:linear-gradient(180deg,#7a0d12,#4a050a);border-color:#d9a441;color:#ffe9a8}
+
+  /* region stats: ivory cells */
+  .region-cell{
+    background:linear-gradient(180deg,#fffdf6,#fff3d6);
+    border:2px solid #d9a441;box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  .region-cell .rname{color:var(--ink-soft);font-weight:900}
+  .region-cell .rcount{color:#8f1016}
+  .region-cell .rcount small{color:var(--ink-soft)}
+  .region-cell .rstatus{color:#14663c}
+  .region-cell .rstatus.won{color:#b57e1e}
+  .region-cell .rstatus.empty{color:#b08a5a}
+
+  /* management / settings on red */
+  .panel-card .desc,.hint,.format-note{color:#f3d9b8}
+  .format-note b{color:#ffe08a}
+  .subhead{color:#ffe08a}
+  label.f{color:#ffe9a8}
+  .form-grid label.f,.title-form label.f{color:#fff7e8}
+  .req{color:#ffb3ab}
+  input[type=text],input[type=number],select,textarea{
+    background:#fffaf0;border:2px solid #d9a441;color:#5c0a0e;
+  }
+  input:focus,select:focus,textarea:focus{border-color:#ffd23f;box-shadow:0 0 0 3px rgba(245,197,66,.4)}
+  .ptable-wrap{border:2px solid rgba(245,197,66,.55);background:rgba(74,5,10,.55)}
+  .ptable th{
+    background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#5c0a0e;
+  }
+  .ptable td{color:#fff7e8;border-bottom:1px solid rgba(255,224,138,.16)}
+  .ptable .muted-cell{color:#f3d9b8}
+  .status-pill.ok{color:#7be8ab;border-color:rgba(123,232,171,.6);background:rgba(20,102,60,.4)}
+  .status-pill.won{color:#5c0a0e;border-color:#ffe08a;background:linear-gradient(180deg,#ffe9a8,#f5c542)}
+  .icon-btn{background:linear-gradient(180deg,#fffdf6,#ffeec2);border:1.5px solid #d9a441;color:#7a0d12}
+  .icon-btn:hover{background:#ffffff}
+  .icon-btn.del:hover{background:rgba(217,35,46,.85);border-color:#ffb3ab;color:#fff}
+  .icon-btn.del-solid{background:linear-gradient(180deg,#ff5c4d,#c1121f);border-color:#ffb3ab;color:#fff}
+  .empty-state{color:#f3d9b8}
+  .prize-card{background:linear-gradient(180deg,#fffdf6,#fff3d6);border:2px solid #d9a441}
+  .prize-card-top .ord{color:#c1121f}
+  .prize-card label.f{color:var(--ink-soft)}
+  .total-line{color:#ffd23f}
+  .region-chip{background:rgba(255,248,230,.12);border:1.5px solid rgba(255,224,138,.5);color:#fff7e8}
+  .region-chip .cnt{color:#f3d9b8}
+  .danger-zone{border-color:rgba(255,179,171,.55)}
+  .danger-zone .subhead{color:#ffb3ab}
+  .backup-row{border-top-color:rgba(255,224,138,.22)}
+
+  /* modal / toast / footer */
+  .modal-mask{background:rgba(40,2,5,.74)}
+  .modal{
+    background:linear-gradient(180deg,#8f1016,#5c0a0e);
+    border:2px solid rgba(245,197,66,.7);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,224,138,.16);
+  }
+  .modal p{color:#f3d9b8}
+  .toast{background:#fffaf0;border:2px solid #d9a441;color:#7a0d12}
+  footer{color:#eec9ae}
 </style>
 </head>
 <body class="stage-active">
@@ -1182,8 +1443,31 @@
       <path d="M53 2l.9 2.6L56.5 5.5l-2.6.9L53 9l-.9-2.6L49.5 5.5l2.6-.9z" fill="#ffe08a"/>
       <path d="M9 38l.7 2 2 .7-2 .7L9 43.4l-.7-2-2-.7 2-.7z" fill="#ffe08a" opacity=".9"/>
     </symbol>
+    <path id="hollyLeaf" d="M60 62 C44 44 40 24 47 6 C52 14 58 14 60 4 C62 14 68 14 73 6 C80 24 76 44 60 62 Z"/>
+    <symbol id="icon-holly" viewBox="0 0 120 120">
+      <use href="#hollyLeaf" fill="#0f5a34" stroke="#083d22" stroke-width="2" transform="rotate(-52 60 62)"/>
+      <use href="#hollyLeaf" fill="#177a46" stroke="#0b4a2a" stroke-width="2" transform="rotate(52 60 62)"/>
+      <use href="#hollyLeaf" fill="#1e9e5a" stroke="#0b4a2a" stroke-width="2"/>
+      <use href="#hollyLeaf" fill="#14663c" stroke="#083d22" stroke-width="2" transform="rotate(-118 60 62) scale(.92) translate(5 6)"/>
+      <use href="#hollyLeaf" fill="#0f5a34" stroke="#083d22" stroke-width="2" transform="rotate(118 60 62) scale(.92) translate(5 6)"/>
+      <path d="M60 74 C48 66 36 66 28 74 C36 84 50 86 60 80 Z" fill="#f5c542" stroke="#b57e1e" stroke-width="2"/>
+      <path d="M60 74 C72 66 84 66 92 74 C84 84 70 86 60 80 Z" fill="#ffd23f" stroke="#b57e1e" stroke-width="2"/>
+      <path d="M56 80 L48 100 L58 96 L62 104 L64 80 Z" fill="#e0a92e" stroke="#b57e1e" stroke-width="2"/>
+      <circle cx="48" cy="64" r="10" fill="#d9232e" stroke="#8f0f18" stroke-width="2"/>
+      <circle cx="66" cy="58" r="11" fill="#e63946" stroke="#8f0f18" stroke-width="2"/>
+      <circle cx="60" cy="72" r="10" fill="#c1121f" stroke="#8f0f18" stroke-width="2"/>
+      <circle cx="44.5" cy="60.5" r="3" fill="#ffd9d9" opacity=".9"/>
+      <circle cx="62" cy="54" r="3.4" fill="#ffd9d9" opacity=".9"/>
+      <circle cx="56.5" cy="68.5" r="3" fill="#ffb3ab" opacity=".9"/>
+      <path d="M24 22l1.6 4.6 4.6 1.6-4.6 1.6L24 34.4l-1.6-4.6-4.6-1.6 4.6-1.6z" fill="#ffe08a"/>
+      <path d="M98 30l1.3 3.7 3.7 1.3-3.7 1.3L98 40l-1.3-3.7L93 35l3.7-1.3z" fill="#ffe08a" opacity=".9"/>
+    </symbol>
   </defs>
 </svg>
+<div class="holly-corner tl" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
+<div class="holly-corner tr" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
+<div class="holly-corner bl" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
+<div class="holly-corner br" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#icon-holly"/></svg></div>
 <div class="wrap">
   <header>
     <div class="header-main">
@@ -1374,7 +1658,7 @@
         <div class="region-chips" id="regionSettings"></div>
         <p class="hint">按小籤上的 × 可刪除區域；該區仍有參賽者時會阻止刪除，請先把該區夥伴移到其他區域或刪除名單後再刪。</p>
         <div class="backup-row">
-          <button class="btn" id="factoryResetBtn" type="button" style="border-color:rgba(230,57,70,.6);color:#ff8b96">⚠️ 恢復出廠設定（回到範例名單與預設獎金）</button>
+          <button class="btn" id="factoryResetBtn" type="button" style="border-color:#c1121f;color:#c1121f">⚠️ 恢復出廠設定（回到範例名單與預設獎金）</button>
         </div>
       </section>
     </div>
@@ -2002,7 +2286,7 @@ function confetti(){
   var canvas=document.getElementById("confetti");
   var ctx=canvas.getContext("2d");
   canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-  var colors=["#f5c542","#ffe08a","#12b981","#ffffff","#34d399"];
+  var colors=["#f5c542","#ffe08a","#d9232e","#ffffff","#1e9e5a"];
   var parts=[];
   for(var i=0;i<180;i++){
     parts.push({
@@ -2109,11 +2393,11 @@ function renderCylinder(pos,vel,itemAt,winnerIndex){
     var dist=Math.min(2,Math.abs(offset));
     var scale=1-0.13*dist;
     node.style.transform="translateY("+y.toFixed(1)+"px) translateZ("+z.toFixed(1)+"px) rotateX("+(-angle).toFixed(2)+"deg) scale("+scale.toFixed(3)+")";
-    node.style.opacity=Math.max(0,Math.pow(1-Math.abs(offset)/2.65,1.25)).toFixed(3);
+    node.style.opacity=Math.max(0,Math.pow(1-Math.abs(offset)/3.4,1.1)).toFixed(3);
     var blur=reduced?0:Math.min(3.4,(vel||0)*0.16)*(0.3+0.7*Math.min(1,Math.abs(offset)));
     node.style.filter=blur>0.15?("blur("+blur.toFixed(2)+"px)"):"";
     var glow=Math.pow(Math.max(0,1-Math.abs(offset)),1.4);
-    node.style.color=isWinner?"#ffe08a":mixColor([201,228,212],[255,224,138],glow);
+    node.style.color=isWinner?"#c1121f":mixColor([178,52,48],[92,10,14],glow);
     node.style.zIndex=String(10-Math.round(Math.abs(offset)*2));
   }
 }
